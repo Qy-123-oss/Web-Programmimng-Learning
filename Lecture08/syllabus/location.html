@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Location</title>
+</head>
+<body>
+<a href="history.html">history.html</a>
+<script>
+    /*----------------Location Attributes------------*/
+    {
+        /*href*/
+        //window.location.href = "https://www.nuist.edu.cn";
+        console.log("The URL of this page is: " + window.location.href);
+
+
+        /*URL attributes*/
+        // Prints complete URL
+        console.log(window.location.href);
+        // Prints protocol like http: or https:
+        console.log(window.location.protocol);
+        // Prints hostname with port like localhost or localhost:3000
+        console.log(window.location.host);
+        // Prints hostname like localhost or www.example.com
+        console.log(window.location.hostname);
+        // Prints port number like 3000
+        console.log(window.location.port);
+        // Prints pathname like /products/search.php
+        console.log(window.location.pathname);
+        // Prints query string like ?q=ipad
+        console.log(window.location.search);
+        // Prints fragment identifier like #featured
+        console.log(window.location.hash);
+
+
+        /*Loading new documents*/
+        /*
+        window.location.href = "https://www.baidu.com";
+        window.location.assign("https://www.nuist.edu.cn");             // Navigates to the given URL
+        window.location.replace("https://www.nuist.edu.cn");            // Removes the current page from the session history and navigates to the given URL.
+        */
+
+        /*Reloading the Page Dynamically*/
+        /*
+        window.location.reload(true);               //Reloads the current page. True-load from server, false-load from cache
+        */
+    }
+</script>
+</body>
+</html>

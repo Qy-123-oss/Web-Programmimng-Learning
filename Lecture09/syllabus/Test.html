@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            height: 100vh;
+        }
+
+        div {
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            position: absolute;
+            top: 100px;
+            left: 200px;
+        }
+    </style>
+</head>
+<body>
+<div id="dv">
+
+</div>
+<!--<button onclick="alert('click');">Test</button>
+<button onclick="show();">Test</button>
+<button id="btn">Test</button>
+<button id="btn2">Test</button>-->
+</body>
+<script>
+    /*function show() {
+        alert('Show');
+    }
+
+    btn.onclick = () => {
+        alert('click')
+    }*/
+
+    /*btn2.addEventListener('click', () => {
+        alert('click')
+    });
+
+    btn2.addEventListener('click', () => {
+        alert('click again!')
+    });*/
+
+    /* btn2.addEventListener('mouseover', over)
+
+     function over(){
+         alert('mouse over');
+     }
+
+     btn2.addEventListener('mouseleave', ()=>{
+         alert('mouse leave');
+     });
+
+     btn2.addEventListener('click', ()=>{
+         btn2.removeEventListener('mouseover', over);
+     });*/
+
+    /*btn2.onclick = function(event) {
+        console.log(event);
+
+    };*/
+    (() => {
+        //点击dv元素，随机移动一段距离
+        let dv = document.getElementById('dv');
+        let time = 0;
+        //定义一个变量，表示移动幅度
+        let amp = 1;
+        let count = 1;
+        ini();
+
+        dv.onmouseover = function (event) {
+            let evt = event.target;
+            console.log(evt)
+            evt.style.left = parseInt(evt.style.left) + (Math.random() - 0.5) * amp + 'px';
+            evt.style.top = parseInt(evt.style.top) + (Math.random() - 0.5) * amp + 'px';
+        };
+
+        function ini() {
+            time = 0;
+            dv.style.left = window.innerWidth / 2 - 10 + 'px';
+            dv.style.top = window.innerHeight / 2 - 10 + 'px';
+        }
+
+        document.onclick = function (event) {
+            time++;
+        };
+
+        dv.onclick = function (event) {
+            time++;
+            if (event.target.tagName === 'DIV') {
+                if (confirm(`Game Over, you clicked ${time} times, difficulty level is ${count}?`)) {
+                    ini();
+                    count += 1;
+                    amp = amp * 2;
+                }
+            }
+        };
+    })();
+
+
+</script>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>注册</title>
+    <style>
+
+    </style>
+</head>
+<body>
+
+<center>
+    <form name="regForm" action="" style="width:50%">
+        <fieldset>
+            <legend align="center">注册</legend>
+            <div>
+                <label for="username">用户名:</label>
+                <input id="username" name="username" type="text" placeholder="请输入用户名">
+                <label id="usernameInfo" style="color:red;"></label>
+            </div>
+            <div>
+                <label for="password">密码:</label>
+                <input id="password" name="password" type="password" placeholder="请输入密码">
+                <label id="passwordInfo" style="color:red;"></label>
+            </div>
+            <div>
+                <label for="passwordConfirm">确认密码:</label>
+                <input id="passwordConfirm" type="password" placeholder="请再输一次密码">
+                <label id="passwordConfirmInfo" style="color:red;"></label>
+            </div>
+            <div>
+                <label>权限:</label>
+                <input name="role" type="radio" checked="checked">用户
+                <input name="role" type="radio">管理员
+            </div>
+            <div>
+                <input type="submit">
+                <input type="reset">
+            </div>
+        </fieldset>
+    </form>
+</center>
+</body>
+<script>
+    username.onfocus = () => {
+    };
+
+    username.onblur = () => {
+        if (validateUserName(username.value)) {
+            usernameInfo.textContent = "";
+        }else{
+            usernameInfo.textContent = "用户名长度不合法";
+        }
+    };
+
+    password.onblur = () => {
+        if (validatePassword(password.value)) {
+            passwordInfo.textContent = "";
+        }else{
+            passwordInfo.textContent = "密码长度不合法";
+        }
+    };
+
+    passwordConfirm.onblur = () => {
+        if (validatePasswordConfirm(password.value, passwordConfirm.value)) {
+            passwordConfirmInfo.textContent = "";
+        }else{
+            passwordConfirmInfo.textContent = "密码不一致，请重新输入";
+        }
+    };
+
+    function validateUserName(userName){
+        return userName.length <= 10 &&
+            userName.length >= 6;
+    }
+
+    function validatePassword(password){
+        return password.length <= 15 &&
+            password.length >= 10;
+    }
+
+    function validatePasswordConfirm(password, passwordConfirm){
+        return passwordConfirm === password;
+    }
+
+    document.forms.regForm.onsubmit = () => {
+        if (!validateUserName(username.value)){
+            usernameInfo.textContent = "用户名长度不合法";
+            return false;
+        }
+        if (!validatePassword(password.value)){
+            passwordInfo.textContent = "密码长度不合法";
+            return false;
+        }
+        if (!validatePasswordConfirm(password.value, passwordConfirm.value)){
+            passwordConfirmInfo.textContent = "密码不一致，请重新输入";
+            return false;
+        }
+        let role = 'admin';
+        if (regForm.elements.role[0].checked){
+            role = 'user';
+        }
+        saveUser(username.value, password.value, role);
+
+        if (confirm("注册成功，是否跳转至登录页面?")){
+            location.href = 'login.html';
+        }
+        return false;
+    };
+
+    function saveUser(username, password, role){
+        let usersJsonStr = localStorage.getItem('users');
+        let users;
+        if (usersJsonStr){
+            users = JSON.parse(usersJsonStr);
+        }else{
+            users = [];
+        }
+        users.push({'username':username, 'password':password, 'role': role});
+        localStorage.setItem('users', JSON.stringify(users));
+    }
+</script>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event bubbling and capturing</title>
+    <style>
+        body > div {
+            width: 400px;
+            height: 200px;
+            background-color: #ffbebc;
+        }
+
+        form {
+            width: 400px;
+            height: 300px;
+            background-color: #c6ffdb;
+        }
+
+        form > div {
+            width: 300px;
+            height: 200px;
+            background-color: #7effb0;
+        }
+
+        form > div > p {
+            width: 200px;
+            height: 100px;
+            background-color: #0bc62d;
+        }
+    </style>
+</head>
+<body>
+<!--<div onclick="alert('The handler!')">
+    <em>If you click on <code>EM</code>, the handler on <code>DIV</code> runs.</em>
+</div>
+<form onclick="alert('form')">FORM
+    <div onclick="alert('div')">DIV
+        <p onclick="alert('p')" >P</p>
+    </div>
+</form>
+<div onclick="alert('You clicked: ' + this.tagName)">DIV
+    <p onclick="alert('You clicked: ' + this.tagName)">P
+        <a href="#" id="link">A</a>
+    </p>
+</div>-->
+<form>FORM
+    <div>DIV
+        <p>P</p>
+    </div>
+</form>
+
+
+<script>
+    /*---------------------Bubbling----------------*/
+    {
+        /*stopPropagation()*/
+        function showAlert(event) {
+            alert("You clicked: " + this.tagName);
+            event.stopPropagation();                //Stop bubbling
+        }
+
+        /*
+        let elems = document.querySelectorAll("login, div, p");
+        for (let elem of elems) {
+            elem.addEventListener("click", showAlert);
+        }
+        */
+
+        /*stopImmediatePropagation()*/
+        function sayHi(event) {
+            alert("Hi");
+            event.stopImmediatePropagation();                //Stop bubbling immediately
+        }
+
+        function sayHello(event) {
+            alert("Hello");
+        }
+
+        /*link.addEventListener("click", sayHi);
+        link.addEventListener("click", sayHello);*/
+
+    }
+
+    /*---------------------Capturing----------------*/
+    {
+        /*for (let elem of document.querySelectorAll('*')) {
+            elem.addEventListener("click", e => alert(`Capturing: ${elem.tagName}`), false);
+            elem.addEventListener("click", e => alert(`Bubbling: ${elem.tagName}`));
+        }*/
+
+        for (let elem of document.querySelectorAll('*')) {
+            elem.addEventListener("click", e => alert(`Capturing: ${elem.tagName}`), true);
+            elem.addEventListener("click", e => alert(`Bubbling: ${elem.tagName}`));
+        }
+    }
+</script>
+</body>
+</html>

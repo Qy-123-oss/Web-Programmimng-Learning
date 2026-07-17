@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navigator</title>
+</head>
+<body>
+<script>
+    /*----------------Navigator------------*/
+    {
+        console.log(navigator.cookieEnabled);       //check whether cookies are enabled in the user's browser or not
+        console.log(navigator.onLine);              //detect whether the browser (or, application) is online or offline
+        console.log("Your browser's UI language is: " + navigator.language); //detect the language of the browser UI
+        let info = "\n App Name: " + navigator.appName;
+            info += "\n App Version: " + navigator.appVersion;
+            info += "\n App Code Name: " + navigator.appCodeName;
+            info += "\n User Agent: " + navigator.userAgent;
+            info += "\n Platform: " + navigator.platform;
+        console.log("Here're the information related to your browser: " + info);
+    }
+</script>
+</body>
+</html>

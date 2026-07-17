@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test</title>
+</head>
+<body>
+<script type="module">
+     /*------------------------------------------------------------*/
+    /*import {CookieHelper} from './cookieHelper.js';
+
+    try {
+        let student1 = {id: 1, name:'Tom', age: 5, height: 29.2, isActive: true};
+        let student2 = {id: 2, name:'Jerry', age: 3, height: 4.2, isActive: true};
+        let student3 = {id: 3, name:'Spanker', age: 9, height: 65.2, isActive: true};
+        const storage = new CookieHelper('sms', true);
+        storage.createTable('student');
+        storage.createData('student',student1);
+        storage.createData('student',student2);
+        storage.createData('student',student3);
+        console.log(storage.retrieveAllData('student'));
+
+        student2 = {id: 2, name:'Jerry', age: 3, height: 4.2, isActive: false};
+        storage.updateData('student',student2);
+        console.log(storage.retrieveAllData('student'));
+
+        storage.deleteData('student',student2);
+        console.log(storage.retrieveAllData('student'));
+    } catch (err) {
+        console.log(err);
+    }*/
+
+     /*import {StorageHelper} from './storageHelper.js';
+
+    try {
+        let student1 = {id: 1, name:'Tom', age: 5, height: 29.2, isActive: true};
+        let student2 = {id: 2, name:'Jerry', age: 3, height: 4.2, isActive: true};
+        let student3 = {id: 3, name:'Spanker', age: 9, height: 65.2, isActive: true};
+        const storage = new StorageHelper('sms', true);
+        storage.createTable('student');
+        storage.createData('student',student1);
+        storage.createData('student',student2);
+        console.log(storage.retrieveAllData('student'));
+
+        student2 = {id: 2, name:'Jerry', age: 3, height: 4.2, isActive: false};
+        storage.updateData('student',student2);
+        console.log(storage.retrieveAllData('student'));
+
+        storage.deleteData('student',student2);
+        console.log(storage.retrieveAllData('student'));
+    } catch (err) {
+        console.log(err);
+    }*/
+
+    /*---------------------------Test database----------------------------------*/
+    /*import {IndexDBHelper} from './indexDBHelper.js';
+
+    const indexDB = new IndexDBHelper('chat_help_db', 1, 'chat_help', {
+        indexName: 'name',
+        keyPath: 'name',
+        config: {
+            unique: false,
+        },
+    }, db => {
+        indexDB.fuzzySearchData('name', 'a', result => {
+            console.log(result);
+        });
+        indexDB.createData({id: 7, name: 'aaa'});
+        indexDB.updateData({id: 3, name: 'a2'});
+        indexDB.retrieveByIndex('name', 'a', result => {
+            console.log(result)
+        });
+        indexDB.deleteData(7);
+        indexDB.retrieveData(1, result => {
+            console.log(result);
+        });
+        indexDB.readAllData(result => {
+            console.log(result);
+        })
+    });*/
+
+
+
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Basics</title>
+</head>
+<body>
+<input value="HTML-attribute1" id="elem1" onclick="alert('Click!')" type="button">
+<input value="HTML-attribute2" id="elem2" onclick="show()" type="button">
+<input value="DOM property" id="elem3" type="button">
+<input value="Event Handler" id="elem4" type="button">
+<input value="Event Handler" id="elem5" type="button">
+<input value="Remove Event Handler" id="elem6" type="button">
+<input value="Event Object" id="elem7" type="button">
+
+<script>
+    /*--------------Event handlers-------------*/
+    function show() {              //Do not use 'click' or 'onclick' as handler name
+        alert('Click!');
+    }
+
+    elem3.onclick = function () {
+        alert('Click!');
+    };
+
+    elem3.onclick = show;           //Do now use show()!
+
+
+    elem1.onclick = function () {           //This will replace HTML attribute event handler
+        alert('Another info!');
+    };
+
+    elem3.onclick = function () {
+        alert(this.outerHTML);              //This is elem3
+    };
+
+    elem4.addEventListener('click', () => alert(1));
+    elem4.addEventListener('click', () => alert(2));        //Both two listeners work
+
+    function leave() {
+        alert('mouse leave');
+    }
+
+    function over() {
+        alert('mouse over');
+    }
+
+    elem5.addEventListener('mouseleave', leave);
+    elem5.addEventListener('mouseover', over);
+
+    elem6.addEventListener("click", () => {
+        elem4.removeEventListener("mouseover", over);
+        elem4.removeEventListener("mouseleave", leave);
+    });
+
+    /*--------------------Event object--------------*/
+    elem7.onclick = function (event) {
+        // show event type, element and coordinates of the click
+        alert(event.type + " at " + event.currentTarget);
+        alert("Coordinates: " + event.clientX + ":" + event.clientY);
+    };
+
+</script>
+</body>
+</html>

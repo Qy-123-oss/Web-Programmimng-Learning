@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Database</title>
+</head>
+<body>
+<script>
+    /*---------------------------Open database-------------------------------------------*/
+    {
+        /*Open database*/
+        const openRequest = indexedDB.open('productDB', 1);         //  Create a database, 'productDB':database name, 1: version
+        //indexedDB.deleteDatabase('productDB');                    //  Delete a database
+
+        /*onupgradeneeded*/
+        openRequest.onupgradeneeded = function () {                 // Triggers if the client had no database
+            let db = openRequest.result;                            // Get the database
+            let storeName = 'product';                              // Object store name
+            if (!db.objectStoreNames.contains(storeName)) {
+                //keyPath: primary key, autoIncrement: if the key is auto increment
+                let objectStore = db.createObjectStore(storeName, {keyPath: 'id', autoIncrement: true});
+                let index = objectStore.createIndex('pro_id', 'pro_name', {unique: false}); // Create an index
+            }
+        };
+
+        /*onsuccess*/
+        openRequest.onsuccess = function () {                       // Triggers if the database opened successfully
+            console.log('open database successfully')
+        };
+
+        /*onerror*/
+        openRequest.onerror = function (error) {                    // Triggers if the database opened failed
+            console.log('open database failed')
+        };
+
+        //Open it with version 2 and perform the upgrade like this
+        /*openRequest = indexedDB.open("store", 2);
+        openRequest.onupgradeneeded = function (event) {
+            // the existing database version is less than 2 (or it doesn't exist)
+            let db = openRequest.result;
+            switch (event.oldVersion) { // existing db version
+                case 0:
+                // version 0 means that the client had no database
+                // perform initialization
+                case 1:
+                // client had version 1
+                // update
+            }
+        };*/
+    }
+
+    /*-----------------------------Add Data-----------------------------*/
+    {
+        const openRequest = indexedDB.open('productDB', 1);
+        openRequest.onsuccess = function () {
+            /*let db = openRequest.result;
+            const t = db.transaction(['product'], 'readwrite');
+            const objectStore = t.objectStore('product');
+            let req = objectStore.add({pro_id: 123456, pro_name: 'garbage'});
+            req.onsuccess = function (e) {
+                console.log('add success');
+            };
+            req.onerror = function (e) {
+                console.log('add failed');
+            };*/
+
+            req = openRequest.result
+                .transaction(['product'], 'readwrite')
+                .objectStore('product')
+                .add({pro_id: 123457, pro_name: 'garbage'})
+                .onsuccess = () => console.log('add success');
+        }
+    }
+
+    /*-----------------------------Alter Data-----------------------------*/
+    /*{
+        const openRequest = indexedDB.open('productDB', 1);
+        openRequest.onsuccess = function () {
+            /!*let req = openRequest.result
+                .transaction(['product'], 'readwrite')
+                .objectStore('product')
+                .put({id: 1, pro_id: 123456, pro_name: 'carrot'})
+                .onsuccess = () => console.log('alter success');*!/
+        };
+    }*/
+
+    /*-----------------------------Delete Data-----------------------------*/
+    /*{
+        const openRequest = indexedDB.open('productDB', 1);
+        openRequest.onsuccess = function () {
+            let req = openRequest.result
+                .transaction(['product'], 'readwrite')
+                .objectStore('product')
+                .delete(1)
+                .onsuccess = () => console.log('delete success');
+        };
+    }*/
+
+    /*-----------------------------Get one data-----------------------------*/
+    /*{
+        const openRequest = indexedDB.open('productDB', 1);
+        openRequest.onsuccess = function () {
+            let req = openRequest.result
+                .transaction(['product'], 'readwrite')
+                .objectStore('product')
+                .get(1);
+            console.log(req)
+        };
+    }*/
+
+    /*-----------------------------Get all data-----------------------------*/
+    /*{
+        const openRequest = indexedDB.open('productDB', 1);
+        openRequest.onsuccess = function () {
+            let objectStore = openRequest.result
+                .transaction(['product'], 'readwrite')
+                .objectStore('product');
+            let cursor = objectStore.openCursor();
+            cursor.onsuccess = function (e) {
+                const data = cursor.result;
+                if (data) {
+                    console.log(data.key);
+                    console.log(data.value);
+                    data.continue();
+                }
+            }
+        };
+    }*/
+
+    /*-----------------------------Use promise-----------------------------*/
+    {
+        indexedDB.deleteDatabase('product_db');
+        //Use promise to encapsulate
+        const openDB = function (dbName, version, storeName, keyPath, indexes) {
+            return new Promise((resolve, reject) => {
+                let db = null;
+                const req = indexedDB.open(dbName, version);
+                req.onsuccess = function () {
+                    db = req.result;
+                    resolve({code: 0, success: true, data: db, msg: 'Open database successfully!'})
+                };
+                req.onerror = function () {
+                    reject({code: -1, success: false, data: null, msg: 'Can not open database!'})
+                };
+                req.onupgradeneeded = function () {
+                    db = req.result;
+                    let objectStore;
+                    if (!db.objectStoreNames.contains(storeName)) {
+                        objectStore = db.createObjectStore(storeName, {keyPath: keyPath || 'id', autoIncrement: true});
+                        indexes.forEach(item => {
+                            objectStore.createIndex(item, item, {unique: false})
+                        })
+                    }
+                }
+            })
+        };
+
+        openDB('product_db', 1, 'product', 'id', ['name']).then(
+            result => console.log('success'),
+        )
+    }
+
+
+</script>
+</body>
+</html>

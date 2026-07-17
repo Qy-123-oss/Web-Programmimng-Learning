@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document Resource Reloading</title>
+</head>
+<body>
+<img id="img" src="https://en.js.cx/clipart/train.gif?speed=4&cache=0">
+<a href="ui_event.html" target="_blank">Jump</a>
+<script>
+    /*---------------Page Load Events----------------------*/
+    {
+        /*DOMContentLoaded*/
+        function ready() {
+            alert('DOM is ready');
+            // image is not yet loaded (unless it was cached), so the size is 0x0
+            alert(`Image size: ${img.offsetWidth}x${img.offsetHeight}`);
+        }
+
+        document.addEventListener("DOMContentLoaded", ready);
+
+
+        /*window.onload*/
+        window.onload = function () { // can also use window.addEventListener('load', (event) => {
+            alert('Page loaded');
+            // image is loaded at this time
+            alert(`Image size: ${img.offsetWidth}x${img.offsetHeight}`);
+            //console.log('readyState:' + document.readyState);
+        };
+
+        /*window.onunload*/
+        window.onunload = function () {
+            console.log('Page unloaded');
+        };
+
+        /*window.onbeforeunload*/
+        window.onbeforeunload = function () {
+            console.log('Before page unloaded');
+        };
+
+        /*readyState*/
+        console.log('readyState:' + document.readyState);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Window</title>
+</head>
+<body style="position: relative" id="main">
+    <article>
+        <div id="example"
+             style="position: absolute; left: 180px; top: 180px; width:200px; height:200px; overflow: scroll;">
+            The picture above demonstrates the most complex case when the element has a scrollbar. Some browsers (not
+            all) reserve the space for it by taking it from the content (labeled as “content width” above). So, without
+            scrollbar the content width would be 300px, but if the scrollbar is 16px wide (the width may vary between
+            devices and browsers) then only 300 - 16 = 284px remains, and we should take it into account. That’s why
+            examples from this chapter assume that there’s a scrollbar. Without it, some calculations are simpler.
+            The padding-bottom area may be filled with text. Usually paddings are shown empty on our illustrations, but
+            if there’s a lot of text in the element and it overflows, then browsers show the “overflowing” text at
+            padding-bottom, that’s normal.
+        </div>
+    </article>
+    <!--<div style="height:400px; width:500px; margin: 23vh auto; background-color:#223322; ">
+        This is a div.
+    </div>-->
+</body>
+<script>
+    /*--------------Element Size and Scrolling-------------*/
+    /*{
+        /!*offsetParent, offsetLeft/Top*!/
+        console.log(example.offsetParent.id);           // main
+        console.log(example.offsetLeft);                // 180 (note: a number, not a string "180px")
+        console.log(example.offsetTop);                 // 180
+
+        /!*offsetWidth/Height*!/
+        console.log(example.offsetWidth);               // 200
+        console.log(example.offsetHeight);              // 200
+
+        /!*clientTop/Left*!/
+        console.log(example.clientTop);                 // 0
+        console.log(example.clientLeft);                // 0
+
+        /!*clientWidth/Height*!/
+        console.log(example.clientWidth);               // 183
+        console.log(example.clientHeight);              // 183
+
+        /!*scrollWidth/Height*!/
+        console.log(example.scrollWidth);               // 183
+        console.log(example.scrollHeight);              // 570
+
+        /!*scrollLeft/scrollTop*!/
+        console.log(example.scrollLeft);                // 0
+        console.log(example.scrollTop);                 // 0
+
+    }*/
+
+    /*------------------Window Sizes and Scrolling----------------------*/
+    /*{
+        /!*Width/height of the window*!/
+        console.log(document.documentElement.clientHeight);     // 383 window height
+        console.log(document.documentElement.clientWidth);      // 1278 window width minus the scrollbar
+        console.log(window.innerHeight);                        // 383 full window height = window height
+        console.log(window.innerWidth);                         // 1295 full window width
+
+
+        /!*Width/height of the document*!/
+        console.log(document.body.scrollHeight);                //380
+        console.log(document.body.offsetHeight);                //0
+        console.log(document.body.clientHeight);                //0
+        console.log(document.documentElement.scrollHeight);     //388
+        console.log(document.documentElement.offsetHeight);     //8
+        console.log(document.documentElement.clientHeight);     //383
+
+        /!*scrollLeft/scrollTop*!/
+        console.log('Current scroll from the left: ' + window.pageXOffset);
+        console.log('Current scroll from the top: ' + window.pageYOffset);
+
+        /!*Scrolling*!/
+        window.scrollBy(300, 300);
+        console.log('Current scroll from the left: ' + window.pageXOffset);
+        console.log('Current scroll from the top: ' + window.pageYOffset);
+        window.scrollTo(0, 0);
+        console.log('Current scroll from the left: ' + window.pageXOffset);
+        console.log('Current scroll from the top: ' + window.pageYOffset);
+
+
+        example.scrollTo(0, 200);                           //scroll down to 200px
+        example.scrollIntoView();                           //scroll to vier
+        document.body.style.overflow = 'hidden';            //hide to scrollbar
+
+    }*/
+
+    /*------------------Coordinates----------------*/
+    {
+        /*elementFromPoint(x, y)*/
+        let centerX = document.documentElement.clientWidth / 2;
+        let centerY = document.documentElement.clientHeight / 2;
+        elem = document.elementFromPoint(centerX, centerY);
+        elem.style.background = "red";
+        console.log(elem.tagName);
+
+        /*getBoundingClientRect()*/
+        let rect = example.getBoundingClientRect();
+        console.log(`rect.left:`, rect.left);
+        console.log(`rect.top:`, rect.top);
+    }
+
+</script>
+
+</html>

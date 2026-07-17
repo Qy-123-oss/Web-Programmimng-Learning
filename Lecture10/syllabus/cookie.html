@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cookie</title>
+</head>
+<body>
+<script>
+    /*---------------------Read and write cookie-------------------------*/
+    {
+        /*read from cookie*/
+        console.log(document.cookie);
+
+        /*write to cookie*/
+        document.cookie = "user=John;";
+        console.log(document.cookie);
+
+        /*encoding cookie*/
+        let name = "name";
+        let value = "John smith";
+        document.cookie = encodeURIComponent(name) + '='
+            + encodeURIComponent(value);
+        console.log(document.cookie);
+    }
+
+    /*--------------------------Cookie content------------------------*/
+    {
+        /*Path*/
+        document.cookie = 'path=/admin';                    //Accessible for pages under that path
+        document.cookie = 'path=/';                         //Accessible from all website pages
+        console.log(document.cookie);
+
+        /*Domain*/
+        document.cookie = "user=John; domain=site.com";   //A domain defines where the cookie is accessible.
+
+        /*Expires, max-age*/
+        let date = new Date(Date.now() + 86400e3);
+        date = date.toUTCString();
+        document.cookie = "user=John; expires=" + date;     // +1 day from now
+        console.log(document.cookie);
+        document.cookie = "user=John; max-age=3600";        // cookie will die in +1 hour from now
+        console.log(document.cookie);
+        document.cookie = "user=John; max-age=0";           // delete cookie (let it expire right now)
+        console.log(document.cookie);
+
+        /*Secure*/
+        // assuming we're on https:// now
+        // set the cookie to be secure (only accessible over HTTPS)
+        document.cookie = "user=John; secure";
+    }
+
+
+</script>
+</body>
+</html>

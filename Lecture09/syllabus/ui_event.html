@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UI Event</title>
+</head>
+<body>
+<button id="btn">Alt+Shift+Click on me!</button>
+<input onmousemove="this.value=event.clientX+':'+event.clientY" value="Mouse over me">
+<p ondblclick="alert('Double Click!')" onmousedown="return false">
+    Double-click me
+</p>
+<div oncopy="alert('Copying forbidden!');return false">
+    Dear user,
+    The copying is forbidden for you.
+    If you know JS or HTML, then you can get everything from the page source though.
+</div>
+<input onkeydown="return checkPhoneKey(event.key)" placeholder="Phone, please" type="tel">
+
+
+<script>
+    /*----------------Mouse Event------------*/
+    {
+        btn.onclick = function (event) {
+            if (event.altKey || event.shiftKey) {
+                alert('Hooray!');
+            }
+        };
+    }
+
+    /*----------------Keyboard Event------------*/
+    {
+        document.addEventListener('keydown', function (event) {
+            if (event.code === 'KeyZ' && (event.ctrlKey || event.metaKey)) {
+                alert('Undo!')
+            }
+        });
+
+        function checkPhoneKey(key) {
+            return (key >= '0' && key <= '9') ||
+                ['+', '(', ')', '-', 'ArrowLeft',
+                    'ArrowRight', 'Delete',
+                    'Backspace'].includes(key);
+
+        }
+    }
+</script>
+</body>
+</html>

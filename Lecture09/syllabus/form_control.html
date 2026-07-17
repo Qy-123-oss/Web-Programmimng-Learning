@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Control</title>
+    <style>
+        .invalid {
+            border-color: red;
+        }
+
+        #error {
+            color: red
+        }
+    </style>
+
+</head>
+<body>
+<form name="my" onsubmit="sub(); return false;" action="ui_event.html">
+    <input name="one" value="1">
+    <input name="two" value="2">
+
+    <input type="radio" name="age" value="10">
+    <input type="radio" name="age" value="20">
+
+    <select id="select">
+        <option value="apple">Apple</option>
+        <option value="pear">Pear</option>
+        <option value="banana">Banana</option>
+    </select>
+
+    <select id="multipleSelect" multiple>
+        <option value="blues" selected>Blues</option>
+        <option value="rock" selected>Rock</option>
+        <option value="classic">Classic</option>
+    </select>
+
+
+    <textarea name="text" id="" cols="30" rows="10">
+    </textarea>
+
+    Your email please: <input type="email" id="input">
+    <div id="error"></div>
+
+    <ul>
+        <li tabindex="18">Second</li>
+        <li tabindex="17">First</li>
+        <li tabindex="19">Third</li>
+        <li tabindex="-1">No Index</li>
+    </ul>
+
+    <input type="text" id='changeInput' onchange="change(this)">
+    <input type="button" value="Button">
+
+    <select id='changeSelect' onchange="change(this)">
+        <option value="">Select something</option>
+        <option value="1">Option 1</option>
+        <option value="2">Option 2</option>
+        <option value="3">Option 3</option>
+    </select>
+
+    <input type="text" id="input2"> oninput: <span id="result"></span>
+
+    <input type="submit">
+    <button>submit</button>
+    <input type="button" value="submit" onclick="sub2()">
+</form>
+
+<script>
+    /*--------------Form properties and methods------------*/
+    {
+        /*Form and Elements*/
+        let form = document.forms.my;           // <login name="my"> element
+        let elem = form.elements.one;           // <input name="one"> element
+        console.log(elem.value);                // 1
+
+        let ageElems = form.elements.age;
+        console.log(ageElems[0].value);         // 10
+        console.log(ageElems[0].form);          // get the login
+
+        /*Form elements*/
+        ageElems[0].checked = true;
+
+        // all three lines do the same thing
+        select.options[2].selected = true;
+        select.selectedIndex = 2;
+        select.value = 'banana';
+
+        // get all selected values from multi-select
+        let selected = Array.from(multipleSelect.options)
+            .filter(option => option.selected)
+            .map(option => option.value);
+        console.log(selected);                  // blues,rock
+
+        multipleSelect.add(
+            new Option("Text", "value")
+            //new Option("Text", "value", true, true)
+        )
+    }
+
+    /*-------Focusing: focus/blur------------------*/
+    {
+        input.onblur = function () {
+            if (!input.value.includes('@')) { // not email
+                input.classList.add('invalid');
+                //this.focus();
+                //this.blur();
+                error.innerHTML = 'Please enter a correct email.'
+                error.style.display = 'block';
+            }
+        };
+
+        input.onfocus = function () {
+            if (this.classList.contains('invalid')) {
+                // remove the "error" indication, because the user wants to re-enter something
+                this.classList.remove('invalid');
+                error.style.display = 'none';
+            }
+        };
+
+        input.onkeydown = function (event) {
+            console.log(event.key);
+        };
+
+    }
+
+    /*--------------Data Control Events---------------*/
+    {
+        /*Event: change*/
+        function change(e) {
+            console.log(e.value);
+        }
+
+        /*Event: input*/
+        input2.oninput = function () {
+            result.innerHTML = input2.value;
+        };
+
+        /*Events: cut, copy, paste*/
+        input2.onpaste = function (event) {
+            alert("paste: " + event.clipboardData.getData('text/plain'));
+            event.preventDefault();             //Prevent default action
+        };
+
+        input2.oncut = input2.oncopy = function (event) {
+            alert(event.type + '-' + document.getSelection());
+            event.preventDefault();
+        };
+
+    }
+
+    /*-------Forms: event and method submit----*/
+    {
+        /*Event: submit*/
+        function sub(){
+            alert('submit!');
+        }
+
+        function sub2(){
+            alert('submit manually');
+            my.submit();
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>History</title>
+</head>
+<body>
+<a href="https://www.baidu.com">Baidu</a>
+<button onclick="back()">back</button>
+<button onclick="forward()">forward</button>
+<script>
+    function back() {
+        //window.history.go(-1);
+        window.history.back();
+    }
+
+    function forward() {
+        //window.history.go(1);
+        window.history.forward();
+    }
+
+    /*----------------History Attributes------------*/
+    {
+        //Getting the Number of Pages Visited
+        console.log("You've accessed " + history.length + " web pages in this session.");
+
+        /*Going to a specific page*/
+        /*
+        window.history.go(-2);          // Go back two pages
+        window.history.go(-1);          // Go back one page
+        window.history.go(0);           // Reload the current page
+        window.history.go(1);           // Go forward one page
+        window.history.go(2);           // Go forward two pages
+        */
+    }
+</script>
+</body>
+</html>

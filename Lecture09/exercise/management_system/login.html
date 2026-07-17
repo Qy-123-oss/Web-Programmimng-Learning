@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>login</title>
+    <script src="accounts.js"></script>
+</head>
+<body>
+<center>
+    <form name="loginForm" action="a.html" method="get">
+        <fieldset style="width:100px">
+            <legend align="center">登录</legend>
+            <table>
+                <tr>
+                    <td>
+                        <label for="username">用户名:</label>
+                    </td>
+                    <td>
+                        <input id="username" name="username" type="text" placeholder="请输入用户名">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="password">密码:</label>
+                    </td>
+                    <td>
+                        <input id="password" name="password" type="password" placeholder="请输入密码">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="submit">
+                    </td>
+                    <td style="text-align:center">
+                        <input type="reset">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="right">没有账号？点此
+                    <a href="register.html">注册</a></td>
+
+                </tr>
+            </table>
+        </fieldset>
+    </form>
+</center>
+</body>
+<script>
+    loginForm.onsubmit = ()=>{
+        login();
+        return false;
+    };
+
+    function login(){
+        let username = loginForm.username.value;
+        let password = loginForm.password.value;
+        let account = findUser(username);
+        if (!account){
+            alert("账号不存在！");
+            return false;
+        }
+        if (account.password !== password){
+            alert("密码不正确！");
+            return false;
+        }
+        if (account.role === 'admin'){
+            location.href = "admin.html";
+        }else{
+            location.href = "user.html";
+        }
+        return true;
+    }
+
+    function findUser(username){
+        let usersJsonStr = localStorage.getItem('users');
+        if (!usersJsonStr){
+            return;
+        }
+        let users = JSON.parse(usersJsonStr);
+        for (let i = 0; i < users.length; i++) {
+            if (users[i].username === username){
+                return users[i];
+            }
+        }
+    }
+
+
+</script>
+</html>

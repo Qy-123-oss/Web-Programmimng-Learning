@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Storage</title>
+</head>
+<body>
+<a href="storage_2.html" target="_self">Self</a>
+<a href="storage_2.html" target="_blank">Blank</a>
+<script>
+
+    /*-----------------------------Local storage----------------------------*/
+    {
+        /*Set item*/
+        localStorage.setItem('name', 'marry');
+
+        /*Get item*/
+        console.log(localStorage.getItem('name'));          //marry
+
+        /*Get the length*/
+        localStorage.setItem('pass', '1234');
+        console.log(localStorage.length);                   //2
+
+        /*Get the key*/
+        console.log(localStorage.key(1));                   //pass
+
+        /*Remove the key*/
+        localStorage.removeItem('pass');
+        console.log(localStorage.getItem('pass'));          //null
+
+        /*Delete everything*/
+        localStorage.clear();
+        console.log(localStorage.getItem('name'));          //null
+
+        /*Object-like access*/
+        localStorage.name = "John";
+        console.log(localStorage.name);                     //John
+        delete localStorage.name;
+        console.log(localStorage.name);                     //undefined
+
+        /*Looping over keys*/
+        localStorage.name = "John";
+        localStorage.pass = '11111';
+        for (let i = 0; i < localStorage.length; i++) {
+            let key = localStorage.key(i);
+            console.log(`${key}: ${localStorage.getItem(key)}`);
+        }
+
+        //This is not good
+        /*for (let key in localStorage) {
+            console.log(localStorage[key]); // shows getItem, setItem and other built-in stuff
+        }*/
+
+        for (let key in localStorage) {
+            if (!localStorage.hasOwnProperty(key)) {
+                continue;                               // skip keys like "setItem", "getItem" etc
+            }
+            console.log(`${key}: ${localStorage.getItem(key)}`);
+        }
+
+        //Or use this way
+        let keys = Object.keys(localStorage);
+        for (let key of keys) {
+            console.log(`${key}: ${localStorage.getItem(key)}`);
+        }
+
+        /*Store object*/
+        localStorage.age = 23;
+        console.log(typeof localStorage.age);                   //String
+        localStorage.user = {name: 'John', age: 23};
+        console.log(localStorage.user);                         //'[object Object]'
+        console.log(typeof localStorage.user);                  //String
+
+        localStorage.user = JSON.stringify({name: 'John', age: 23});
+        let user = JSON.parse(localStorage.user);
+        console.log(user.name);                                 //John
+    }
+
+    /*----------------------------------Session storage-------------------------*/
+    {
+        //Using way is same as local storage
+        sessionStorage.setItem('name', 'marry');
+        console.log(sessionStorage.getItem('name'));          //marry
+        sessionStorage.setItem('pass', '1234');
+        console.log(sessionStorage.length);                   //2
+        console.log(sessionStorage.key(1));                   //pass
+        sessionStorage.removeItem('pass');
+        console.log(sessionStorage.getItem('pass'));          //null
+        sessionStorage.clear();
+        console.log(sessionStorage.getItem('name'));          //null
+
+        //Click the two links to see the difference
+        sessionStorage.setItem('info', 'session info');
+        localStorage.setItem('info', 'local info');
+        alert(sessionStorage.getItem('info'));
+        alert(localStorage.getItem('info'));
+    }
+
+    /*------------------------Storage Event-------------------------------*/
+
+    // Triggers on updates made to the same storage from other documents
+    // Only works for localStorage
+    window.onstorage = event => {                           // can also use window.addEventListener('storage', event => {
+        if (event.key !== 'now') return;
+        console.log(event.key + ':' + event.newValue + " at " + event.url);
+    };
+
+
+
+</script>
+</body>
+</html>
