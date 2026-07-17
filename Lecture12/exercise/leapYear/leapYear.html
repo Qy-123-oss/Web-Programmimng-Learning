@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        hr {
+            width: 80%;
+            margin: 0 auto;
+            height: 1px;
+        }
+
+        form {
+            margin-top: 20px;
+            color: blue;
+            font-family: KaiTi, serif;
+        }
+
+        #cal {
+            margin-left: 30px;
+            padding: 5px 10px;
+            font-family: "Times New Roman", serif;
+            font-size: 18px;
+            color: rgb(0, 0, 0);
+            width: 120px;
+            background-image: linear-gradient(to right, #f2f4f5, #d9cece);
+            border: 2px solid #000007;
+            border-radius: 1.5em;
+            box-shadow: black 2px 2px 5px;
+        }
+
+        input[id=birthday] {
+            font-family: inherit;
+            color: inherit;
+            border: 2px solid #00a65a;
+        }
+        h3{
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+<h3>Calculate Maximum Days</h3>
+<hr>
+<form action="">
+    <label for="birthday">Select your birthday：</label>
+    <input id="birthday" type="date" autofocus required>
+    <input id="cal" type="button" onclick="calculateDays()" value="Calculate">
+</form>
+<script>
+    function isLeap(year) {
+        return year % 4 === 0 && year % 100 !== 0 || year % 400 === 0;
+    }
+
+    function getMaxDaysOfMonth(year, month) {
+        switch (parseInt(month)) {
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+            case 8:
+            case 10:
+            case 12:
+                return 31;
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                return 30;
+            case 2:
+                if (isLeap(parseInt(year)))
+                    return 29;
+                else
+                    return 28;
+        }
+    }
+
+    function validateYear(year) {
+        try {
+            let y = parseInt(year);
+            return y > 1900 && y < 2200;
+        } catch (e) {
+            return false
+        }
+    }
+
+    function validateMonth(month) {
+        try {
+            let m = parseInt(month);
+            return m >= 1 && m <= 12;
+        } catch (e) {
+            return false
+        }
+    }
+
+    function calculateDays() {
+        let birthday = new Date(document.querySelector('#birthday').value);
+        let y = birthday.getFullYear();
+        if (!validateYear(y)) {
+            alert('year is illegal')
+            return
+        }
+        let m = birthday.getMonth();
+        if (!validateMonth(m)) {
+            alert('month is illegal')
+            return
+        }
+        alert(`The maximum days of the month is ${getMaxDaysOfMonth(y, m)}`)
+    }
+</script>
+</body>
+</html>

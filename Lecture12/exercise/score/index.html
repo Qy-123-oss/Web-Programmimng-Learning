@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>成绩统计</title>
+    <style>
+        body {
+            font-family: "楷体", cursive;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        h3 {
+            color: red;
+            font-size: 24px;
+        }
+
+        hr {
+            border: 1px solid #00beff;
+            width: 70%;
+        }
+
+        table {
+            width: 800px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #f2ffe0;
+        }
+
+        caption {
+            font-size: 24px;
+            background-color: #94f8ff;
+            padding: 10px;
+        }
+
+        tr:nth-child(even) {
+            background-color: white;
+        }
+
+        tr:last-child {
+            background-color: #ecf5ff;
+        }
+
+        td, th {
+            padding: 10px;
+            border: none;
+        }
+
+        button {
+            margin: 30px 0 0 65%;
+            width: 120px;
+            height: 30px;
+            font-family: "楷体", cursive;
+            font-size: 22px;
+            border: 1px solid #2C3E50;
+            cursor: pointer;
+        }
+
+        th{
+            background-color: #95f8ff;
+            color: #64858c;
+        }
+    </style>
+</head>
+<body>
+    <h3>成绩统计</h3>
+    <hr>
+    <table>
+        <tr>
+            <th>姓名</th>
+            <th>语文</th>
+            <th>数学</th>
+            <th>英语</th>
+            <th>总分</th>
+        </tr>
+        <tr>
+            <td>张三</td>
+            <td>85</td>
+            <td>92</td>
+            <td>88</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>李四</td>
+            <td>90</td>
+            <td>95</td>
+            <td>93</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>王五</td>
+            <td>78</td>
+            <td>85</td>
+            <td>80</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td>平均分</td>
+            <td>0.00</td>
+            <td>0.00</td>
+            <td>0.00</td>
+            <td>0.00</td>
+        </tr>
+    </table>
+    <button onclick="calculate()">统计成绩</button>
+
+    <script>
+        function calculate() {
+            const rows = document.querySelectorAll('table tr:not(:first-child):not(:last-child)');
+            const lastRow = document.querySelector('table tr:last-child');
+            let chineseSum = 0, mathSum = 0, englishSum = 0, totalSum = 0;
+
+            // 计算个人总分
+            rows.forEach(row => {
+                const cells = row.cells;
+                const chinese = parseInt(cells[1].textContent);
+                const math = parseInt(cells[2].textContent);
+                const english = parseInt(cells[3].textContent);
+                const total = chinese + math + english;
+
+                cells[4].textContent = total;
+
+                chineseSum += chinese;
+                mathSum += math;
+                englishSum += english;
+                totalSum += total;
+            });
+
+            // 计算平均分
+            const count = rows.length;
+            lastRow.cells[1].textContent = (chineseSum / count).toFixed(1);
+            lastRow.cells[2].textContent = (mathSum / count).toFixed(1);
+            lastRow.cells[3].textContent = (englishSum / count).toFixed(1);
+            lastRow.cells[4].textContent = (totalSum / count).toFixed(1);
+        }
+    </script>
+</body>
+</html>

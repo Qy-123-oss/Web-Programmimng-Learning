@@ -1,0 +1,25 @@
+{
+  "code": "200",
+  "data": [
+    {
+      "name": "NanJing",
+      "main": {
+        "temp": 30.6,
+        "humidity": 60.3
+      },
+      "wind": {
+        "speed": 9.2
+      }
+    },
+    {
+      "name": "BeiJing",
+      "main": {
+        "temp": 23.5,
+        "humidity": 45.4
+      },
+      "wind": {
+        "speed": 3.2
+      }
+    }
+  ]
+}

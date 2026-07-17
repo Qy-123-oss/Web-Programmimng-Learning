@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>URL</title>
+</head>
+<body>
+<script>
+    /*--------------------Creating URL------------------------*/
+    {
+        let url1 = new URL('https://www.nuist.edu.cn/profile/admin');
+        let url2 = new URL('/profile/admin', 'https://www.nuist.edu.cn');
+        let url3 = new URL('/add/new', url2);
+
+        console.log(url1);                    // https://javascript.com/profile/admin
+        console.log(url2);                    // https://javascript.com/profile/admin
+        console.log(url3);                    // https://javascript.com/add/new
+
+        let url = new URL(
+'https://www.nuist.edu.cn:3399/getInfo?' +
+            'action=get&name=get#2333');
+        console.log(url.href);                  // https://www.nuist.edu.cn:3399/getInfo?action=get&name=get#2333
+        console.log(url.protocol);              // https:
+        console.log(url.host);                 // www.nuist.edu.cn:3399
+        console.log(url.port);                 // 3399
+        console.log(url.pathname);             // /getInfo
+        console.log(url.hash);                 // #2333
+        console.log(url.search);               // ?action=get&name=get
+    }
+
+    /*----------------------Search Params---------------------*/
+    {
+        let url = new URL('https://www.nuist.edu.cn/search');
+        url.searchParams.set('q', 'test me!');                  // added parameter with a space and !
+        console.log(url.href);                                       // https://google.com/search?q=test+me%21
+        url.searchParams.set('tbs', 'qdr:y');                   // added parameter with a colon :
+
+        // parameters are automatically encoded
+        console.log(url.href);                                       // https://google.com/search?q=test+me%21&tbs=qdr%3Ay
+
+        // iterate over search parameters (decoded)
+        for (let [name, value] of url.searchParams) {
+            console.log(`${name}=${value}`);                    // q=test me!, then tbs=qdr:y
+        }
+
+    }
+
+    /*----------------------Encoding---------------------*/
+    {
+        let url = new URL('https://www.nuist.edu.cn/search');
+        url.searchParams.set('q', 'test me!');
+        url.searchParams.set('tbs', 'qdr&y');
+        console.log(url.href);
+        console.log(encodeURI(url.href));
+        console.log(encodeURIComponent(url.href));
+    }
+</script>
+</body>
+</html>

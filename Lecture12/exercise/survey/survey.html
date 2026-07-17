@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Survey</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Online Survey</h1>
+        <form id="surveyForm">
+            <div class="question">
+                <label for="name">What is your name?</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="question">
+                <label for="age">How old are you?</label>
+                <input type="number" id="age" name="age" required>
+            </div>
+            <div class="question">
+                <p>What is your favorite programming language?</p>
+                <label><input type="radio" name="language" value="JavaScript" required> JavaScript</label>
+                <label><input type="radio" name="language" value="Python" required> Python</label>
+                <label><input type="radio" name="language" value="Java" required> Java</label>
+            </div>
+            <div class="question">
+                <p>Which frameworks do you use? (Select all that apply)</p>
+                <label><input type="checkbox" name="frameworks" value="React"> React</label>
+                <label><input type="checkbox" name="frameworks" value="Angular"> Angular</label>
+                <label><input type="checkbox" name="frameworks" value="Vue"> Vue</label>
+            </div>
+            <div class="question">
+                <label for="feedback">Any feedback?</label>
+                <textarea id="feedback" name="feedback"></textarea>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+        <div id="thankYouMessage" style="display: none;">
+            <h2>Thank you for completing the survey!</h2>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

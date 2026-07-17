@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Await</title>
+</head>
+<body>
+<script>
+    /*-------------------Async function---------------*/
+    {
+
+        async function f() {
+            return 1;
+        }
+
+        f().then(alert);                       // 1
+
+
+        //Or we can use this:
+        async function f() {
+            return Promise.resolve(1);
+        }
+
+        f().then(alert); // 1
+    }
+
+    /*-------------------Await function---------------*/
+    {
+        async function f() {
+            let promise = new Promise((resolve, reject) => {
+                setTimeout(() => resolve("done!"), 1000)
+            });
+            let result = await promise;                 // wait until the promise resolves (*)
+            alert(result);                              // "done!"
+        }
+
+        f();
+
+        /*This is not allowed*/
+
+        /*
+        function f() {
+            let promise = Promise.resolve(1);
+            let result = await promise; // Syntax error
+        }
+        */
+
+        //Example
+        async function showAvatar() {
+            let githubResponse = await fetch(`https://api.github.com/users/tom`);
+            let githubUser = await githubResponse.json();
+
+            let img = document.createElement('img');
+            img.src = githubUser.avatar_url;
+            img.className = "promise-avatar-example";
+            document.body.append(img);
+
+            await new Promise((resolve, reject) => setTimeout(resolve, 3000));
+            img.remove();
+            return githubUser;
+        }
+
+        showAvatar();
+    }
+
+    /*-------------------Error handling---------------*/
+    {
+        /*async function f() {
+            throw new Error("Whoops!");
+        }*/
+
+        /*async function f() {
+            try {
+                let response = await fetch('http://no-such-url');
+            } catch (err) {
+                alert(err);                 // TypeError: failed to fetch
+            }
+        }
+        f();*/
+
+        //Or use this way
+        /*async function f() {
+            let response = await fetch('http://no-such-url');
+        }
+
+        // f() becomes a rejected promise
+        f().catch(alert);*/ // TypeError: failed to fetch // (*)
+    }
+</script>
+</body>
+</html>

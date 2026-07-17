@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch</title>
+</head>
+<body>
+<form id="formElem">
+    <input type="text" name="name" value="John">
+    <input type="text" name="surname" value="Smith">
+    Picture: <input type="file" name="picture" accept="image/*">
+    <input type="submit">
+</form>
+
+<script>
+    /*---------------------Fetch basic-------------------------*/
+    {
+        //using await get json info
+        (async function () {
+            let response = await fetch('user.json');
+            if (response.ok) {
+                let json = await response.json();
+                console.log(json);
+            } else {
+                alert("HTTP-Error: " + response.status);
+            }
+        })();
+
+        //Use promise
+        fetch('https://api.github.com/repos/javascript-tutorial/en.javascript.info/commits')
+            .then(response => response.json())
+            .then(commits => alert(commits[0].author.login));
+
+
+        // Get plain text
+        /*(async function () {
+            let response = await fetch('https://api.github.com/repos/javascript-tutorial/en.javascript.info/commits');
+            let text = await response.text(); // read response body as text
+            alert(text.slice(0, 80) + '...');
+        })();*/
+
+
+        // Get blob data
+        /*(async function () {
+            let response = await fetch('cafe.jpg');
+            let blob = await response.blob(); // download as Blob object
+            // create <img> for it
+            let img = document.createElement('img');
+            img.style = 'position:fixed;top:100px;left:100px;width:300px';
+            document.body.append(img);
+
+            // show it
+            img.src = URL.createObjectURL(blob);
+
+            setTimeout(() => {                  // hide after three seconds
+                img.remove();
+                URL.revokeObjectURL(img.src);
+            }, 3000);
+        })();*/
+
+
+        /*Response headers*/
+        /*(async function () {
+            let response = await fetch('https://api.github.com/repos/javascript-tutorial/en.javascript.info/commits ');
+            // get one header
+            alert(response.headers.get('Content-Type')); // application/json; charset=utf-8
+            // iterate over all headers
+            for (let [key, value] of response.headers) {
+                alert(`${key} = ${value}`);
+            }
+        })();*/
+
+        /*Request headers*/
+        /*(async function () {
+            let response = fetch(protectedUrl, {
+                headers: {
+                    Authentication: 'secret'
+                }
+            });
+        })();*/
+
+        /**/
+        /*(async function () {
+            let para = {
+                k1: 'v1',
+                k2: 'v2'
+            };
+
+            let response = await fetch('user.json', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json;charset=utf-8'
+                },
+                body: JSON.stringify(para),
+            });
+            let result = await response.json();
+            alert(result.name);
+        })();*/
+    }
+
+    /*-------------------Form data----------------------*/
+    /*formElem.onsubmit = async (e) => {
+        e.preventDefault();
+        let response = await fetch('user.json', {
+            method: 'POST',
+            body: new FormData(formElem)
+        });
+        let result = await response.json();
+        alert(result.message);
+    };*/
+
+    //FormData operation
+    let data = new FormData(formElem);          //It's similar with a map
+    data.set('name', 'Jerry');
+    data.append('age', 20);
+    console.log(data.get('age'));
+    console.log(data.get('name'));
+    console.log(data.get('surname'));
+    if (data.has('surname')) {
+        data.delete('surname');
+    }
+
+    formElem.onsubmit = async (e) => {
+        e.preventDefault();
+        let response = await fetch('user.json', {
+            method: 'POST',
+            body: new FormData(formElem)
+        });
+        let result = await response.json();
+        alert(result.message);
+    };
+
+</script>
+</body>
+</html>

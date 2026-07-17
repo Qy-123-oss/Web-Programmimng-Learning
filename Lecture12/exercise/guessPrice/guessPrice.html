@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guessing Price</title>
+    <style type="text/css">
+        h3 {
+            font-size: 24px;
+            color: red;
+            text-align: center;
+        }
+
+        .main {
+            background-color: #ecf5ff;
+            font: 20px KaiTi;
+        }
+
+        input {
+            width: 150px;
+            height: 30px;
+            border: 2px solid #1c6ca1;
+        }
+
+        .main > div {
+            width: 400px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        label {
+            display: inline-block;
+            width: 160px;
+        }
+
+        button {
+            width: 180px;
+            background-color: #00beff;
+            border-radius: 10px;
+            font-size: 20px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        #resultSpan {
+            margin: 20px auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<h3>Guess Price</h3>
+<hr color="blue" width="80%" size="2">
+<div class="main">
+    <div>
+        <label for="priceTxt">Guessing price：</label>
+        <input type="text" id="priceTxt" value="" placeholder="Input your price">
+    </div>
+    <div>
+        <button id="guessBtn" onclick="guess()">Guess</button>
+    </div>
+    <div id="resultSpan">
+        Result：<span id="result"></span><br>
+    </div>
+</div>
+<script>
+    var time = 1;
+    var realPrice = Math.round(Math.random() * 100);
+
+    function guess() {
+        if (guessBtn.innerText === 'Guess') {
+            var price = parseInt(priceTxt.value);
+            if (isNaN(price)) {
+                alert('Format of price is not correct.');
+            } else if (price > realPrice) {
+                result.innerText = 'Higher';
+                time++;
+            } else if (price < realPrice) {
+                result.innerText = 'Lower';
+                time++;
+            } else {
+                result.innerText = 'Congratulations! Your guessing time is ' + time;
+                time = 1;
+                guessBtn.innerText = "Guess again";
+                realPrice = Math.round(Math.random() * 100);
+            }
+        } else {
+            guessBtn.innerText = "Guess";
+        }
+    }
+</script>
+</body>
+</html>

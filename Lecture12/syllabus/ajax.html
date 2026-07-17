@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajax</title>
+</head>
+<body>
+<form name="person">
+    <input name="name" value="John">
+    <input name="surname" value="Smith">
+</form>
+
+<script>
+    /*---------------------Normal way-----------------------*/
+    {
+        // 1. Create a new XMLHttpRequest object
+        let xhr = new XMLHttpRequest();
+
+        // 2. Configure it: GET-request for the URL /article/.../load
+        xhr.open('GET', 'user.json');
+
+        // 3. Send the request over the network
+        xhr.send();
+
+        // 4. This will be called after the response is received
+        xhr.onload = function () {
+            if (xhr.status !== 200) { // analyze HTTP status of the response
+                console.log(`Error ${xhr.status}: ${xhr.statusText}`); // e.g. 404: Not Found
+            } else { // show the result
+                console.log(`Done, got ${xhr.response.length} bytes`); // response is the server response
+                let user = JSON.parse(xhr.response);
+                console.log(`user name is ${user.name}`);
+            }
+        };
+
+        xhr.onprogress = function (event) {
+            if (event.lengthComputable) {
+                console.log(`Received ${event.loaded} of ${event.total} bytes`);
+            } else {
+                console.log(`Received ${event.loaded} bytes`); // no Content-Length
+            }
+        };
+
+        xhr.onerror = function () {
+            console.log("Request failed");
+        };
+    }
+
+    /*---------------------Response Type-----------------------*/
+    /*{
+        let xhr = new XMLHttpRequest();
+        xhr.open('GET', 'user.json');
+        xhr.responseType = 'json';          //Specify response type is json format
+        xhr.send();
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                console.log(`user name is ${xhr.response.name}`);
+            }
+        };
+    }*/
+
+    /*---------------------Ready state-----------------------*/
+    /*{
+        let xhr = new XMLHttpRequest();
+        xhr.open('GET', 'user.json');
+        xhr.responseType = 'json';          //Specify response type is json format
+        xhr.send();
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                console.log(`user name is ${xhr.response.name}`);
+            }
+        };
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 3) {
+                console.log('loading');
+            }
+            if (xhr.readyState === 4) {
+                console.log('request finished');
+            }
+        };
+    }*/
+
+    /*---------------------Request-----------------------*/
+    {
+        //abort()
+        /*let xhr = new XMLHttpRequest();
+        xhr.open('GET', 'user.json');
+        xhr.responseType = 'json';          //Specify response type is json format
+        xhr.send();
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                console.log(`user name is ${xhr.response.name}`);
+            }
+        };
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 3) {
+                xhr.abort();
+                console.log(`aborted`);
+            }
+        };*/
+
+        //Http header
+        /*xhr = new XMLHttpRequest();
+        xhr.open('GET', 'user.json');
+        xhr.responseType = 'json';          //Specify response type is json format
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.send();
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                console.log(`user name is ${xhr.response.name}`);
+            }
+        };
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 3) {
+                console.log(xhr.getResponseHeader('Content-Type'));
+                console.log(xhr.getAllResponseHeaders());
+            }
+        };*/
+    }
+
+    /*-----------------------Post----------------*/
+    {
+        //Post with login
+        // pre-fill FormData from the login
+        let formData = new FormData(document.forms.person);
+
+        // add one more field
+        formData.append("middle", "Lee");
+        console.log(formData.get('name'));
+
+        // send it out
+        let xhr = new XMLHttpRequest();
+        xhr.open("POST", "postURL");
+        xhr.send(formData);
+        xhr.onload = () => console.log(xhr.response);
+
+
+        //Post with JSON
+        xhr = new XMLHttpRequest();
+        let json = JSON.stringify({
+            name: "John",
+            surname: "Smith"
+        });
+        xhr.open("POST", '/submit');
+        xhr.setRequestHeader('Content-type', 'application/json; charset=utf-8');
+        xhr.send(json);
+        xhr.onload = () => console.log(xhr.response);
+    }
+</script>
+</body>
+</html>

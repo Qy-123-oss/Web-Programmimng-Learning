@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Arithmetic Calculator</title>
+    <style type="text/css">
+        h3 {
+            font-size: 24px;
+            color: red;
+            text-align: center;
+        }
+
+        .main {
+            background-color: #ecf5ff;
+            font: 20px KaiTi;
+        }
+
+        input, select {
+            width: 150px;
+            height: 30px;
+            border: 2px solid #1c6ca1;
+        }
+
+        .main > div {
+            width: 400px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        label {
+            display: inline-block;
+            width: 160px;
+        }
+
+        button {
+            width: 100px;
+            background-color: #00beff;
+            border-radius: 10px;
+            font-size: 20px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        #resultSpan {
+            width: 170px;
+            margin: 20px auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<h3>Arithmetic Calculator</h3>
+<hr color="blue" width="80%" size="2">
+<div class="main">
+    <div>
+        <label for="numCtrl1">First number:</label>
+        <input type="text" id="numCtrl1" value="" placeholder="First Number">
+    </div>
+    <div>
+        <label for="numCtrl2">Second number:</label>
+        <input type="text" id="numCtrl2" value="" placeholder="Second Number">
+    </div>
+    <div>
+        <label for="opts">Operator:</label>
+        <select name="operator" id="opts">
+            <option value="+" selected>+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+            <option value="/">%</option>
+        </select>
+    </div>
+    <div>
+        <button onclick="calculate()">=</button>
+    </div>
+    <div id="resultSpan">
+        The result is：<span id="result"></span><br>
+    </div>
+</div>
+<script>
+    function calculate() {
+        const option = opts.options[opts.selectedIndex].value;
+        let res = 0;
+        const num1 = parseInt(numCtrl1.value);
+        if (isNaN(num1)) {
+            alert('Please input a number');
+            numCtrl1.value = "";
+            numCtrl1.focus();
+            return;
+        }
+        const num2 = parseInt(numCtrl2.value);
+        if (isNaN(num2)) {
+            alert('Please input a number');
+            numCtrl2.value = "";
+            numCtrl2.focus();
+            return;
+        }
+        switch (option) {
+            case '+':
+                res = num1 + num2;
+                break;
+            case '-':
+                res = num1 - num2;
+                break;
+            case '*':
+                res = num1 * num2;
+                break;
+            case '/':
+                res = num1 / num2;
+                break;
+            case '%':
+                res = num1 % num2;
+                break;
+        }
+        result.innerText = Math.round(res);
+    }
+</script>
+</body>
+</html>

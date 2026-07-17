@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <style>
+        h3 {
+            font-size: 24px;
+            color: red;
+            text-align: center;
+        }
+
+        .main {
+            font: 20px KaiTi;
+        }
+
+        table {
+            width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: #f2ffe0;
+        }
+
+        th {
+            color: slategrey;
+            font-size: 24px;
+            background-color: #94f8ff;
+        }
+
+        button {
+            color: brown;
+            background: #fff;
+            width: 20px;
+            height: 20px;
+            border: 1px solid #2C3E50;
+            font: 12px KaiTi;
+        }
+
+        label {
+            display: inline-block;
+            width: 200px;
+            height: 40px;
+            margin-left: 300px;
+        }
+
+        table{
+            border: #1c005b 2px solid;
+            border-collapse: collapse;
+        }
+
+        tr,td{
+            border: 1px solid #1c005b;
+        }
+
+    </style>
+</head>
+<body>
+<h3>Checkout</h3>
+<div class="main">
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Total Price</th>
+            <th>Quantity</th>
+        </tr>
+        <tr>
+            <td>BP003401</td>
+            <td>Pencil</td>
+            <td id="penPriceTd">5.5</td>
+            <td id="penTotalPriceTd">5.5</td>
+            <td class="numTd">
+                <button id="addPenBtn">+</button>&nbsp;<span id="penNumSpn">1</span> &nbsp;<button id="subtractPenBtn">
+                -
+            </button>
+            </td>
+        </tr>
+        <tr>
+            <td>BP003403</td>
+            <td>Pencil Case</td>
+            <td id="boxPriceTd">82</td>
+            <td id="boxTotalPriceTd">82</td>
+            <td class="numTd">
+                <button id="addBoxBtn">+</button>&nbsp;<span id="boxNumSpn">1</span> &nbsp;<button id="subtractBoxBtn">
+                -
+            </button>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3" >Total</td>
+            <td id="priceSpn"></td>
+            <td id="amountSpn"></td>
+        </tr>
+    </table>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function (){
+
+    });
+
+    addPenBtn.onclick = function () {
+        let num = parseInt(penNumSpn.innerText);
+        penNumSpn.innerText = ++num;
+        refresh();
+    };
+
+    subtractPenBtn.onclick = function () {
+        let num = parseInt(penNumSpn.innerText);
+        if (num === 1) {
+            return;
+        }
+        penNumSpn.innerText = --num;
+        refresh();
+    };
+
+    addBoxBtn.onclick = function () {
+        let num = parseInt(boxNumSpn.innerText);
+        boxNumSpn.innerText = ++num;
+        refresh();
+    };
+
+    subtractBoxBtn.onclick = function () {
+        let num = parseInt(boxNumSpn.innerText);
+        if (num === 1) {
+            return;
+        }
+        boxNumSpn.innerText = --num;
+        refresh();
+    };
+
+    function refresh() {
+        let penPrice = parseFloat(penPriceTd.innerText) * parseFloat(penNumSpn.innerText);
+        penTotalPriceTd.innerHTML = penPrice;
+        let boxPrice = parseFloat(boxPriceTd.innerText) * parseFloat(boxNumSpn.innerText);
+        boxTotalPriceTd.innerHTML = boxPrice;
+        priceSpn.innerText = penPrice + boxPrice + " CNY";
+        amountSpn.innerText = +penNumSpn.innerText + +boxNumSpn.innerText;
+    }
+</script>
+</body>
+</html>

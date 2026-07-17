@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket</title>
+</head>
+<body>
+<form name="publish">
+    <input type="text" name="message">
+    <input type="submit" value="Send">
+</form>
+
+<div id="messages"></div>
+<script>
+    /*-------------------------------------------*/
+    /*{
+       let socket = new WebSocket("wss://javascript.info/article/websocket/demo/hello");
+
+       socket.onopen = function (e) {
+           alert("[open] Connection established");
+           alert("Sending to server");
+           socket.send("My name is John");
+       };
+
+       socket.onmessage = function (event) {
+           alert(`[message] Data received from server: ${event.data}`);
+       };
+
+       socket.onclose = function (event) {
+           if (event.wasClean) {
+               alert(`[close] Connection closed cleanly, code=${event.code} reason=${event.reason}`);
+           } else {
+               // e.g. server process killed or network down
+               // event.code is usually 1006 in this case
+               alert('[close] Connection died');
+           }
+       };
+
+       socket.onerror = function (error) {
+           alert(`[error] ${error.message}`);
+       };
+   }*/
+
+    /*-------------------Chat example--------------------*/
+    {
+        let socket = new WebSocket("wss://javascript.info/article/websocket/chat/ws");
+
+        //send message
+        document.forms.publish.onsubmit = function () {
+            let outgoingMessage = this.message.value;
+
+            socket.send(outgoingMessage);
+            return false;
+        };
+
+        // receive message
+        socket.onmessage = function (event) {
+            let message = event.data;
+
+            let messageElem = document.createElement('div');
+            messageElem.textContent = message;
+            document.getElementById('messages').prepend(messageElem);
+        }
+    }
+</script>
+</body>
+</html>

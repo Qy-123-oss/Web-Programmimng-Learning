@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form name="person">
+    <input name="name" value="John">
+    <input name="surname" value="Smith">
+</form>
+</body>
+<script>
+    async function fun() {
+        await new Promise(resolve => setTimeout(resolve, 2000))
+            .then(() => {
+                console.log(1);
+            });
+    }
+
+    fun();
+
+
+
+</script>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sort</title>
+    <style type="text/css">
+        h3 {
+            font-size: 24px;
+            color: red;
+            text-align: center;
+        }
+
+        .main {
+            background-color: #ecf5ff;
+            font: 20px KaiTi;
+        }
+        input, select {
+            width: 150px;
+            height: 30px;
+            border: 2px solid #1c6ca1;
+        }
+        .main > div {
+            width: 400px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 200px;
+        }
+        button {
+            width: 100px;
+            background-color: #00beff;
+            border-radius: 10px;
+            font-size: 20px;
+            margin: 0 auto;
+        }
+        ol {
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        hr{
+            color: #0bc62d;
+            width: 80%;
+            font-size: 2px;
+        }
+    </style>
+</head>
+<body>
+<h3>Sort</h3>
+<hr color="blue" width="80%" size="2">
+<div class="main">
+    <div>
+        <label for="numTxt">Number:</label>
+        <input type="text" id="numTxt" value="" placeholder="Please input an integer">
+    </div>
+    <div>
+        <button id="addBtn" onclick="add()">Add</button>
+        <button id="resetBtn" onclick="reset()">Reset</button>
+        <button id="sortBtn" onclick="sort()">Sort</button>
+    </div>
+    <div>
+        <label for="numLst">The list：</label>
+        <ol type="1" id="numLst">
+        </ol>
+    </div>
+</div>
+<script>
+    let numArray = [];
+    function add() {
+        let num = parseInt(numTxt.value);
+        if (isNaN(num) || num > 100 || num < 0) {
+            alert('Your input number should between 0 and 100, please input again!')
+        } else {
+            numLst.innerHTML = numLst.innerHTML + '<li>' + num + '</li>';
+            numArray.push(num);
+        }
+        numTxt.focus();
+    }
+
+    function reset() {
+        numArray = [];
+        numLst.innerHTML = "";
+    }
+
+    function sort() {
+        numLst.innerHTML = "";
+        for (let i = 0; i < numArray.length; i++) {
+            for (let j = 0; j < numArray.length - i - 1; j++) {
+                if (numArray[j] > numArray[j + 1]) {
+                    let temp = numArray[j];
+                    numArray[j] = numArray[j + 1];
+                    numArray[j + 1] = temp;
+                }
+            }
+        }
+        for (let num of numArray) {
+            numLst.innerHTML = numLst.innerHTML + '<li>' + num + '</li>';
+        }
+    }
+</script>
+</body>
+</html>

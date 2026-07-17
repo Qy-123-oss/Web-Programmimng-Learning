@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Error Handling</title>
+</head>
+<body>
+<form action="" method="post"></form>
+<script>
+    /*---------------The “try…catch” syntax-----------------*/
+    {
+        //No error
+        try {
+            console.log('Start of try runs');         // (1) <--
+            // ...no errors here
+            console.log('End of try runs');           // (2) <--
+        } catch (err) {
+            console.log('Catch is ignored, because there are no errors'); // (3)
+        }
+
+        //With error
+        try {
+            console.log('Start of try runs');         // (1) <--
+            lalala;                             // error, variable is not defined!
+            console.log('End of try (never reached)');  // (2)
+        } catch (err) {
+            console.log(`Error has occurred!`);       // (3) <--
+        }
+
+
+        //Code must be runnable
+        /*try {
+          {{{{{{{{{{{{                          //Has syntax error
+        } catch (err) {
+          console.log("The engine can't understand this code, it's invalid");
+        }*/
+
+        //In setTimeout, try...catch won’t catch it
+        try {
+            setTimeout(function () {
+                //lalala;                         // Has error
+            }, 1000);
+        } catch (err) {
+            console.log("won't work");
+        }
+
+        //This is work
+        setTimeout(function () {
+            try {
+                lalala;                         // try...catch handles the error!
+            } catch {
+                console.log("error is caught here!");
+            }
+        }, 1000);
+    }
+
+    /*------------------Error object-------------------------*/
+    {
+        try {
+            lalala;                         // error, variable is not defined!
+        } catch (err) {
+            console.log(err.name);                // ReferenceError
+            console.log(err.message);             // lalala is not defined
+            console.log(err.stack);               // ReferenceError: lalala is not defined at (...call stack)
+
+            // Can also show an error as a whole
+            // The error is converted to string as "name: message"
+            console.log(err);                     // ReferenceError: lalala is not defined
+        }
+
+        //If we don’t need error details, catch may omit it
+        try {
+            // ...
+        } catch { // <-- without (err)
+            // ...
+        }
+
+        let json = "{ bad json }";
+        try {
+            let user = JSON.parse(json);                // <-- when an error occurs...
+            console.log(user.name);                           // doesn't work
+        } catch (err) {
+            // ...the execution jumps here
+            console.log("Our apologies, the data has errors, we'll try to request it one more time.");
+            console.log(err.name);
+            console.log(err.message);
+        }
+    }
+
+    /*------------------Throw error object-------------------------*/
+    {
+        /*Throw error when logical error occurs*/
+        let json = '{ "age": 30 }';         // incomplete data
+        try {
+            let user = JSON.parse(json);    // <-- no errors
+            console.log(user.name);               // no name!
+        } catch (err) {
+            console.log("doesn't execute");
+        }
+
+        //Create an error object
+        let msg = "error message";
+        let error = new Error(msg);
+        error = new SyntaxError(msg);
+        error = new ReferenceError(msg);
+        console.log(error.name);            //ReferenceError
+        console.log(error.message);         //error message
+
+        //Example
+        try {
+            JSON.parse("{ bad json o_O }");
+        } catch (err) {
+            console.log(err.name);                // SyntaxError
+            console.log(err.message);             // Unexpected token b in JSON at position 2
+        }
+
+        //Throw an object of error;
+        json = '{ "age": 30 }';                         // incomplete data
+        try {
+            let user = JSON.parse(json);                // <-- no errors
+            if (!user.name) {
+                throw new SyntaxError("Incomplete data: no name"); // Throw it
+            }
+            console.log(user.name);                           // Not work
+        } catch (err) {
+            console.log("JSON Error: " + err.message);        // JSON Error: Incomplete data: no name
+        }
+
+        //Throw many kinds of error
+        json = '{ "age": 30 }';                         // incomplete data
+        try {
+            let user = JSON.parse(json);                // <-- no errors
+            if (!user) {
+                throw new Error("User is not exist"); // Throw it
+            }
+            if (!user.name) {
+                throw new SyntaxError("Incomplete data: no name"); // Throw it
+            }
+            if (!user.age) {
+                throw new SyntaxError("Incomplete data: no age"); // Throw it
+            }
+            console.log(user.name);                           // Not work
+        } catch (err) {
+            if (error instanceof SyntaxError) {
+                console.log("JSON Error: " + err.message);        // JSON Error: Incomplete data: no name
+            } else {
+                console.log("No user in the data");
+            }
+        }
+
+
+        //Throw many kinds of error
+        function fun1() {
+            try {
+                throw new Error('My Error');
+            } catch (err) {
+                throw err;
+            }
+        }
+
+        function fun2() {
+            //fun1();                           //This place will catch the error
+            try {
+                fun1();
+            } catch (err) {
+                //handle the error here
+                console.log(err.message);
+                //Or throw it to outside
+                //throw err;
+            }
+        }
+
+        fun2();
+    }
+
+    /*------------------Finally-------------------------*/
+    {
+        /*Use finally*/
+        try {
+            console.log('try');
+            if (confirm('Make an error?'))
+                BAD_CODE();
+        } catch (err) {
+            console.log('catch');
+        } finally {
+            console.log('finally');                 //Always be executed
+        }
+
+        /*Example*/
+        let num = +prompt("Enter a positive integer number?", 35);
+        let diff, result;
+
+        function fib(n) {
+            if (n < 0 || Math.trunc(n) !== n) {
+                throw new Error("Must not be negative, and also an integer.");
+            }
+            return n <= 1 ? n : fib(n - 1) + fib(n - 2);
+        }
+
+        let start = Date.now();
+        try {
+            result = fib(num);
+        } catch (err) {
+            result = 0;
+        } finally {
+            diff = Date.now() - start;
+        }
+        console.log(result || "error occurred");
+        console.log(`execution took ${diff}ms`);
+
+        //Even there is a return
+        function func() {
+            try {
+                return 1;
+            } catch (err) {
+            } finally {
+                alert('finally');
+            }
+        }
+
+        alert(func());                                  // first works alert from finally, and then this one
+    }
+
+    /*-----------------Customer Error---------------------*/
+    {
+        class ValidationError extends Error {
+            constructor(message) {
+                super(message);
+                this.name = "ValidationError";
+            }
+        }
+
+        function test() {
+            throw new ValidationError("Whoops!");
+        }
+
+        try {
+            test();
+        } catch (err) {
+            alert(err.message);                 // Whoops!
+            alert(err.name);                    // ValidationError
+            alert(err.stack);                   // a list of nested calls with line numbers for each
+        }
+
+        // Use the error class.
+        function readUser(json) {
+            let user = JSON.parse(json);
+            if (!user.age) {
+                throw new ValidationError("No field: age");
+            }
+            if (!user.name) {
+                throw new ValidationError("No field: name");
+            }
+            return user;
+        }
+
+        // Working example with try..catch
+        try {
+            let user = readUser('{ "age": 25 }');
+        } catch (err) {
+            if (err instanceof ValidationError) {
+                alert("Invalid data: " + err.message); // Invalid data: No field: name
+            } else if (err instanceof SyntaxError) { // (*)
+                alert("JSON Syntax Error: " + err.message);
+            } else {
+                throw err; // unknown error, rethrow it (**)
+            }
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search</title>
+    <style>
+        h3 {
+            margin-top: 15vh;
+            font-size: 24px;
+            color: red;
+            text-align: center;
+        }
+
+        .main {
+            background-color: #ecf5ff;
+            font: 20px KaiTi;
+        }
+
+        input, select {
+            width: 150px;
+            height: 30px;
+            border: 2px solid #1c6ca1;
+        }
+
+        .main > div {
+            width: 600px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        label {
+            display: inline-block;
+            width: 300px;
+        }
+
+        button {
+            width: 100px;
+            background-color: #00beff;
+            border-radius: 10px;
+            font-size: 20px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        ol {
+            display: inline-block;
+            vertical-align: top;
+        }
+    </style>
+</head>
+<body>
+<h3>Search</h3>
+<hr color="blue" width="80%" size="2">
+<div class="main">
+    <div>
+        <label for="numTxt">The integer to be searched：</label>
+        <input type="text" id="numTxt" value="" placeholder="Input the integer">
+    </div>
+    <div>
+        <label for="numLst">The list of integers：</label>
+        <ol type="1" id="numLst">
+            <li value="1">34</li>
+            <li value="2">23</li>
+            <li value="3">82</li>
+            <li value="4">23</li>
+            <li value="5">34</li>
+            <li value="6">67</li>
+            <li value="7">23</li>
+        </ol>
+    </div>
+    <div>
+        <button id="searchBtn" onclick="search()">Search</button>
+    </div>
+</div>
+<script>
+    function search() {
+        let posArray = [];
+        const num = parseInt(numTxt.value);
+        const numList = document.querySelectorAll('ol li');
+        for (const numItem of numList){
+            if (num === parseInt(numItem.innerText)){
+                posArray.push(numItem.value);
+            }
+        }
+        if (posArray.length === 0){
+            alert('The integer does not exist.');
+        }else{
+            alert('Found the integer '+num+'!，index are '+ posArray.join(","));
+        }
+    }
+</script>
+</body>
+</html>

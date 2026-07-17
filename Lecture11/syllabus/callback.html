@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Callback</title>
+</head>
+<body>
+<script>
+    /*--------------Callback function----------------*/
+    {
+        /*function loadScript(src) {
+            // creates a <script> tag and append it to the page
+            // this causes the script with given src to start loading and run when complete
+            let script = document.createElement('script');
+            script.src = src;
+            document.head.append(script);
+        }
+
+        loadScript('script1.js');              //Need time to load the script file
+        fun1(); */                             //Error!
+
+        //Then how?
+        function loadScript(src, callback) {
+            let script = document.createElement('script');
+            script.src = src;
+            script.onload = () => callback(script);
+            document.head.append(script);
+        }
+
+        loadScript('script1.js', function (script) {
+            // the callback runs after the script is loaded
+            fun1();                            // so now it works
+            alert(script.src);
+        });
+    }
+
+    /*---------------------Callback in callback----------*/
+    {
+        /*nested callbacks*/
+        loadScript('script1.js', function (script) {
+            loadScript('script2.js', function (script) {
+                loadScript('script3.js', function (script) {
+                    // ...continue after all scripts are loaded
+                });
+            });
+        });
+
+        /*Handle errors*/
+        function loadScript(src, callback) {
+            let script = document.createElement('script');
+            script.src = src;
+            script.onload = () => callback(null, script);
+            script.onerror = () => callback(new Error(`Script load error for ${src}`));
+            document.head.append(script);
+        }
+
+        loadScript('script1.js', function (error, script) {
+            if (error) {
+                // handle error
+            } else {
+                // script loaded successfully
+            }
+        });
+
+        /*Pyramid of Doom*/
+        let handleError = () => alert('Error');
+        loadScript('script1.js', function (error, script) {
+            if (error) {
+                handleError(error);
+            } else {
+                // ...
+                loadScript('script2.js', function (error, script) {
+                    if (error) {
+                        handleError(error);
+                    } else {
+                        // ...
+                        loadScript('script3.js', function (error, script) {
+                            if (error) {
+                                handleError(error);
+                            } else {
+                                // ...continue after all scripts are loaded (*)
+                            }
+                        });
+                    }
+                });
+            }
+        });
+
+
+        /*Change to this way*/
+        loadScript('script1.js', step1);
+        function step1(error, script) {
+            if (error) {
+                handleError(error);
+            } else {
+                // ...
+                loadScript('script2.js', step2);
+            }
+        }
+        function step2(error, script) {
+            if (error) {
+                handleError(error);
+            } else {
+                // ...
+                loadScript('script3.js', step3);
+            }
+        }
+        function step3(error, script) {
+            if (error) {
+                handleError(error);
+            } else {
+                // ...continue after all scripts are loaded (*)
+            }
+        }
+
+    }
+</script>
+</body>
+</html>

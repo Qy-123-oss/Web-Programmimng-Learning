@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 800px;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#courseList {
+    margin-top: 20px;
+}
+
+#courses {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: start;
+
+}
+
+#courses li {
+    background: #f9f9f9;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 4px;
+    position: relative;
+    width: 230px;
+}
+
+#courses li h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+#courses li p {
+    margin: 15px 0;
+}
+
+#courses li strong {
+    display: inline-block;
+    width: 120px;
+    text-align: left;
+}
+
+#courses li button {
+    background: none;
+    border: none;
+    color: red;
+    cursor: pointer;
+}

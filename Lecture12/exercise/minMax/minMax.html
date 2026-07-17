@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Max & Min</title>
+    <style>
+        h3 {
+            font-size: 24px;
+            color: #0c64eb;
+            text-align: center;
+        }
+
+        .main {
+            background-color: #f7ff75;
+            font: 20px KaiTi;
+        }
+
+        input, select {
+            width: 150px;
+            height: 30px;
+            border: 2px solid #1c6ca1;
+        }
+
+        .main > div {
+            width: 50%;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        label {
+            display: inline-block;
+            width: 380px;
+        }
+
+        button {
+            width: 130px;
+            background-color: #fcf9ff;
+            border-radius: 10px;
+            font-size: 20px;
+            margin: 0 auto;
+            color: #7b0c28;
+        }
+
+        ol {
+            display: inline-block;
+            vertical-align: top;
+        }
+    </style>
+</head>
+<body>
+<h3>Get Max & Min</h3>
+<hr color="blue" width="80%" size="2">
+<div class="main">
+    <div>
+        <label for="numTxt">Input a number between 0 and 100:</label>
+        <input type="text" id="numTxt" value="" placeholder="Please input an integer">
+        <button id="addBtn" onclick="add()">Add</button>
+    </div>
+    <div>
+        <label for="numLst">List of Numbers</label>
+        <ol type="1" id="numLst">
+        </ol>
+    </div>
+    <div>
+        <button id="getMaxBtn" onclick="getMax()">Search Max</button>
+        <button id="getMinBtn" onclick="getMin()">Search Min</button>
+    </div>
+</div>
+<script>
+    let index = 1;
+
+    function add() {
+        let num = parseInt(numTxt.value);
+        if (isNaN(num) || num > 100 || num < 0) {
+            alert('Must input a number between 0 and 100, please input again.');
+        } else {
+            numLst.innerHTML = numLst.innerHTML + "<li value=" + index++ + ">" + num + "</li>";
+        }
+        numTxt.focus();
+    }
+
+    function getMax() {
+        let numList = document.querySelectorAll('ol li');
+        let max = 0, maxPos = 0, num = 0;
+        if (numList.length >= 1) {
+            max = parseInt(numList[0].innerText);
+        }
+        for (let numItem of numList) {
+            if (parseInt(numItem.innerText) > max) {
+                maxPos = numItem.value;
+                max = parseInt(numList[maxPos - 1].innerText);
+            }
+        }
+        document.querySelector('ol>li:nth-child(' + maxPos + ")").style.backgroundColor = 'red';
+    }
+
+    function getMin() {
+        let numList = document.querySelectorAll('ol li');
+        let min = 0, minPos = 0, num = 0;
+        if (numList.length >= 1) {
+            min = parseInt(numList[0].innerText);
+        }
+        for (let numItem of numList) {
+            if (parseInt(numItem.innerText) < min) {
+                minPos = numItem.value;
+                min = parseInt(numList[minPos - 1].innerText);
+            }
+        }
+        document.querySelector(`ol>li:nth-child(${minPos || 1})`).style.backgroundColor = 'green';
+    }
+</script>
+</body>
+</html>
