@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="">
+    <div>
+        <textarea name="source" id="source" cols="80" rows="50"></textarea>
+        <textarea name="target" id="target" cols="80" rows="50"></textarea>
+    </div>
+    <div>
+        <input id="ok" type="button" value="OK"/>
+        <input id="clear" type="button" value="Clear"/>
+    </div>
+
+</form>
+<script>
+    class Converter {
+        constructor() {
+        }
+
+        convert(source) {
+            function replaceSpecialCharacters(str) {
+                return str.replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&apos;')
+            }
+
+            function isQuestion(line) {
+                return /^(A\.|B\.|C\.|D\.|A\)|B\)|C\)|D\))/.test(line);
+            }
+
+            let lines = replaceSpecialCharacters(source).split('\n');
+            lines.forEach(function (line, index) {
+                if (isQuestion(line)) {
+                    lines[index] = '<li>' + line.substring(2) + "</li>";
+                    if (line.startsWith('D.') || line.startsWith('D)')) {
+                        lines[index] += '\n</ol>\n</li>';
+                    }
+                } else {
+                    lines[index] = '<li>' + line + '\n<ol>';
+                }
+            });
+            return lines.join('\n') ;
+        }
+    }
+
+    //convert
+    document.getElementById('ok').onclick = function () {
+        let source = document.getElementById('source').value;
+        let converter = new Converter();
+        document.getElementById('target').value = converter.convert(source);
+    };
+
+    //clear
+    document.getElementById('clear').onclick = function () {
+        //clear two textarea
+        document.getElementById('source').value = '';
+        document.getElementById('target').value = '';
+    };
+</script>
+</body>
+</html>

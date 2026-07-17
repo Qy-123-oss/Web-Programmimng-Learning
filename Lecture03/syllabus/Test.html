@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    /*let char = prompt("Please input a character:");
+    if (char >= '0' && char <= '9'){
+        alert("The character is a number");
+    } else if ( char >= 'a' && char <= 'z' ||
+        char >= 'A' && char <= 'Z') {
+        alert("The character is a letter");
+    } else {
+        alert("The character is a special character");
+    }*/
+
+    /*let v = +prompt("Please input a value:");
+    switch (v){
+        case 1:
+            alert("The value is 1");
+            break;
+        case 2:
+            alert("The value is 2");
+            break;
+        case 3:
+            alert("The value is 3");
+            break;
+        default:
+            alert("The value is not 1, 2 or 3");
+    }*/
+
+    /*let year = +prompt("Please input a year:");
+    if (year % 4 === 0){
+        if (year % 100 === 0){
+            if (year % 400 === 0){
+                alert("The year is a leap year");
+            } else {
+                alert("The year is not a leap year");
+            }
+        } else {
+            alert("The year is a leap year");
+        }
+    } else {
+        alert("The year is not a leap year");
+    }*/
+
+    /*  let isLeapYear = false;
+      if (year % 400 === 0 || year % 4 === 0 && year % 100 !== 0){
+          isLeapYear = true;
+      }
+
+      let month = +prompt("Please input a month:");
+      let days = 31;
+      if (month <= 0 || month > 12){
+          alert("Invalid month");
+      }
+      switch (month){
+          case 4: case 6: case 9: case 11:
+              days = 30;
+              break;
+          case 2:
+              days = 28 + isLeapYear;
+      }
+      alert(`The month ${month} has ${days} days`);*/
+
+    /*let a = 1;
+    while (++a <= 10) {
+        console.log(a);
+    }
+    do {
+        console.log(a++);
+    } while (a <= 10);*/
+
+    /*let sum = 0;
+    let item = 1;
+    while (item <= 100){
+        sum += item;
+        item++;
+    }
+    alert(sum);*/
+
+    /*let sum = 0;
+    for (let i = 1; i <= 100; i++){
+        sum += i;
+    }
+    alert(sum);*/
+
+    /*let obj = {a: 1, b: 2, c: 3};
+    for (let key in obj){
+        console.log(key, obj[key]);
+    }
+
+    let arr = [1, 2, 3];
+    for (const arrKey in arr) {
+        console.log(arrKey, arr[arrKey]);
+    }*/
+
+    /*let obj = {a: 1, b: 2, c: 3};
+    for (const key of obj) {
+        console.log(key);
+    }*/
+
+    /*let arr = [1, 2, 3];
+    for (const value of arr) {
+        console.log(value);
+    }*/
+
+    /*for (let i = 0; i < 10; i++) {
+        if (i === 3){
+            continue;
+        }
+        console.log(i);
+    }*/
+
+    //Input a year(1900 - 3000), otherwise need the user reinput the year.
+    /*while (true) {
+        let year = +prompt("Please input a year(1900 - 3000):");
+        if (year >= 1900 && year <= 3000) {
+            break;
+        }
+        //normal flow
+
+    }*/
+
+    /*let year = +prompt("Please input a year(1900 - 3000):");
+    while (year < 1900 || year > 3000) {
+        year = +prompt("Please input a year(1900 - 3000):");
+    }*/
+    //normal flow
+
+    /* while (true){
+         let year = +prompt("Please input a year(1900 - 3000):");
+         if (year === 0){
+             break;
+         }
+         if (year % 400 === 0 || year % 4 === 0 && year % 100 !== 0){
+             alert("The year is a leap year");
+         } else {
+             alert("The year is not a leap year");
+         }
+     }*/
+
+    /*let year = +prompt("Please input a year(1900 - 3000):");
+    while (year !== 0){
+        if (year % 400 === 0 || year % 4 === 0 && year % 100 !== 0){
+            alert("The year is a leap year");
+        } else {
+            alert("The year is not a leap year");
+        }
+        year = +prompt("Please input a year(1900 - 3000):");
+    }*/
+
+    //Fibonacci sequence
+    let a = 1;
+    let b = 1;
+    let c = a + b;
+    console.log(a);
+    console.log(b);
+    console.log(c);
+    while (c <= 1000) {
+        a = b;
+        b = c;
+        c = a + b;
+        console.log(c);
+    }
+
+
+</script>
+</body>
+</html>

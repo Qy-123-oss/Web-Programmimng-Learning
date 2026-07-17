@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Class</title>
+</head>
+<body>
+<script>
+    /*---------------Class Basics-----------------*/
+    //Class structure
+
+    /*class ClassName {
+      prop = value;                 // property
+      constructor(...) {            // constructor
+        // ...
+      }
+      get something(...) {}         // getter method
+      set something(...) {}         // setter method
+      method(...) {}                //Other methods
+    }*/
+
+    //Define a class
+    /*class User {
+        constructor(name) {
+            this.name = name;
+        }
+        sayHi() {
+            alert(this.name);
+        }
+    }
+
+    //Create an object with new operator
+    let user = new User("John");          //Call constructor
+    let user1 = user;
+    user.sayHi();                         //Call the method
+    new User("John").sayHi();             //Anonymous object*!/
+*/
+    //Class type
+    /*class User {
+        constructor(name) {
+            this.name = name;
+        }
+        sayHi() {
+            alert(this.name);
+        }
+    }
+    alert(typeof User); */                    //Function*/
+
+    //Class Expression
+    /*
+    let User = class {
+        sayHi() {
+            alert("Hello");
+        }
+    };*/
+
+
+    //Class Fields
+    /*
+    class User {
+        name = "John";
+        sayHi() {
+            alert(`Hello, ${this.name}!`);
+        }
+    }
+    new User().sayHi();             // Hello, John!
+    */
+
+    /*-------------Getters and setters-----*/
+    //Getters and setters
+    /*class User {
+        constructor(age) {
+            this.age = age;
+        }
+        say(){
+            alert(`I am ${this.age} years old.`);
+        }
+    }
+    new User(300).say();            //I am 300 years old.
+    new User("Haha").say(); */        //I am Haha years old.
+
+
+    //How to avoid this problem?
+    /*
+    class User {
+        constructor(age) {
+            this.age = age;             //Call the setter
+        }
+        get age(){
+            return this._age;           //Use different name to avoid recursive call
+        }
+        set age(age) {
+            if (typeof age !== 'number' || !(age > 1 && age < 120) ) {
+                alert("Age is not legal.");
+                return;
+            }
+            this._age = age;
+        }
+        say(){
+            this.age && alert(`I am ${this.age} years old.`);   //Call the getter twice
+        }
+    }
+
+    new User(300).say();                      //I am 300 years old.
+    new User("Haha").say();                   // Name is too short.
+    */
+
+    /*----------------------Inheritance-------------------*/
+    //Use __proto__ property of an object
+    /*
+    let animal = {
+         eats: true
+     };
+     let rabbit = {
+         jumps: true
+     };
+     rabbit.__proto__ = animal;  // rabbit is sub object of animal
+     alert(rabbit.eats);         // true
+     alert(rabbit.jumps); */       // true
+
+
+    //Specify inside of rabbit
+    /*let rabbit = {
+        jumps: true,
+        __proto__: animal
+    };*/
+
+
+    //Use F.prototype
+    /*
+    let animal = {
+        eats: true
+    };
+
+    function Rabbit(name) {                  //Constructor
+        this.name = name;
+    }
+
+    Rabbit.prototype = animal;
+    let rabbit = new Rabbit("White Rabbit");    //  rabbit.__proto__ == animal
+    alert(rabbit.eats); */                      // true
+
+
+    /*
+    class Animal {
+        constructor(name) {
+            this.speed = 0;
+            this.name = name;
+        }
+
+        run(speed) {
+            this.speed = speed;
+            alert(`${this.name} runs with speed ${this.speed}.`);
+        }
+
+        stop() {
+            this.speed = 0;
+            alert(`${this.name} stands still.`);
+        }
+    }
+
+    let animal = new Animal("My animal");
+
+    class Rabbit extends Animal {        //Rabbit is a sub class of Animal
+        hide() {
+            alert(`${this.name} hides!`);
+        }
+    }
+
+    let rabbit = new Rabbit("White Rabbit");
+    rabbit.run(5);                      // White Rabbit runs with speed 5.
+    rabbit.hide();  */                    // White Rabbit hides!
+
+
+
+    /*---------------------Overriding------------------*/
+    //Overriding method
+    /*
+    class Animal {
+        constructor(name) {
+            this.speed = 0;
+            this.name = name;
+        }
+
+        run(speed) {
+            this.speed = speed;
+            alert(`${this.name} runs with speed ${this.speed}.`);
+        }
+
+        stop() {
+            this.speed = 0;
+            alert(`${this.name} stands still.`);
+        }
+    }
+
+    class Rabbit extends Animal {
+        constructor(name, age) {
+            super(name);
+            this.age = age;
+        }
+
+        grow() {
+            this.age++;
+            return this;
+        }
+
+        hide() {
+            alert(`${this.name} hides!`);
+        }
+
+        stop() {                    //Override super method
+            super.stop();           // call parent stop
+            this.hide();            // and then hide
+            return this;
+        }
+    }
+
+    let rabbit = new Rabbit("White Rabbit", 3);
+    rabbit.run(5); // White Rabbit runs with speed 5.
+    rabbit.stop(); // White Rabbit stands still. White Rabbit hides!
+    rabbit.grow().grow().grow();
+    alert(rabbit.age);*/
+
+    //Overriding constructor
+    /*
+    class Animal {
+        constructor(name) {
+            this.speed = 0;
+            this.name = name;
+        }
+    }
+
+    class Rabbit extends Animal {
+        constructor(name, earLength) {
+            super(name);                    //this.name = name is wrong
+            this.earLength = earLength;
+        }
+    }
+
+    let rabbit = new Rabbit("White Rabbit", 10);
+    alert(rabbit.name);             // White Rabbit
+    alert(rabbit.earLength);        // 10
+    */
+
+    /*
+    class Person {
+        constructor(name, age) {
+            this.name = name;
+            this.age = age;
+        }
+
+        get age() {
+            return this._age
+        }
+
+        set age(age){
+            this._age = age;
+        }
+    }
+
+    let per = new Person("John", 30);
+    alert(per);                             //[object Object]
+
+
+
+    class Person extends Object{            //All classes are super class of Object
+        constructor(name, age) {
+            super();                        //If specify super class explicitly, you need use super() in constructor
+            this.name = name;
+            this.age = age;
+        }
+
+        get age() {
+            return this._age
+        }
+
+        set age(age){
+            this._age = age;
+        }
+
+        toString() {                        //Override toString()
+            return `Name is ${this.name}, age is ${this.age}`;
+        }
+    }
+    let per = new Person("John", 30);
+    alert(per);*/                         //Alert() will call toString() of object
+
+
+    /*
+    class Person extends Object{            //All classes are super class of Object
+        constructor(name, age) {
+            super();                        //If specify super class explicitly, you need use super() in constructor
+            this.name = name;
+            this.age = age;
+        }
+
+        get age() {
+            return this._age
+        }
+
+        set age(age){
+            this._age = age;
+        }
+
+        toString() {
+            return `Name is ${this.name}, age is ${this.age}`;
+        }
+
+        valueOf(){                          //Override valueOf()
+            return this.age;
+        }
+    }
+    let per1 = new Person("John", 30);
+    let per2 = new Person("Tom", 23);
+    alert(per1 + 4);                        //34
+    alert(per2 < per1);                     //true
+    */
+
+
+    /*-----------------Static method  and field-------------*/
+    /*class User {
+        static staticMethod() {
+            alert(this === User);
+        }
+    }
+
+    User.staticMethod(); */               // true
+
+    /*
+     class Article {
+         static publisher = "John";
+     }
+     alert(Article.publisher);           // John
+     */
+
+    /*-----------------------Encapsulation-----*/
+    //Protect field, starts with _, only convention
+    /*class CoffeeMachine {
+        _waterAmount = 0;
+
+        set waterAmount(value) {
+            if (value < 0) {
+                value = 0;
+            }
+            this._waterAmount = value;
+        }
+
+        get waterAmount() {
+            return this._waterAmount;
+        }
+
+        constructor(power) {
+            this._power = power;
+        }
+    }
+
+    let coffeeMachine = new CoffeeMachine(100);
+
+    coffeeMachine.waterAmount = -10;
+    alert(coffeeMachine.waterAmount);           // _waterAmount will become 0, not -10*!/
+
+
+    //Private member, starts with #
+    class CoffeeMachine {
+        #waterLimit = 200;
+
+        #fixWaterAmount(value) {
+            if (value < 0) return 0;
+            if (value > this.#waterLimit) return this.#waterLimit;
+        }
+
+        setWaterAmount(value) {
+            this.#waterLimit = this.#fixWaterAmount(value);
+        }
+    }
+
+    let coffeeMachine = new CoffeeMachine();
+
+    coffeeMachine.setWaterAmount(10);
+    coffeeMachine.#fixWaterAmount(123);         // Error
+    coffeeMachine.#waterLimit = 1000;*/           // Error*/
+
+    /*-----------------------Extend built-in class-----*/
+    //Use subclass
+    /*class MyArray extends Array {
+        isEmpty() {
+            return this.length === 0;
+        }
+    }
+
+    let arr = new MyArray(1, 2, 5, 10, 50);
+    alert(arr.isEmpty());                       // false
+    arr.length = 0;
+    alert(arr.isEmpty());  */                     // true*/
+
+    //Use F.prototype to extend new methods
+/*
+    Array.prototype.isEmpty = function(){
+        return this.length === 0;
+    };
+    let arr = [1, 2, 5, 10, 50];
+    alert(arr.isEmpty());                       // false
+    arr.length = 0;
+    alert(arr.isEmpty());*/                      // true
+
+
+    //Use static way to extend new methods to class
+    /*
+    Array.isEmpty = function(array){            //Need parameter
+        return array.length === 0;
+    };
+    let arr = [1, 2, 5, 10, 50];
+    alert(Array.isEmpty(arr));                  // false
+    arr.length = 0;
+    alert(Array.isEmpty(arr));                  // true
+    console.log(arr.hasOwnProperty('isEmpty'));*/ // Use hasOwnProperty to check if this property is original
+
+
+    /*-----------------------Instanceof----------------*/
+    class Animal{                  //All classes are sub class of Object
+         constructor(name) {
+             this.speed = 0;
+             this.name = name;
+         }
+     }
+
+     class Rabbit extends Animal {
+         constructor(name, earLength) {
+             super(name);                    //this.name = name is wrong
+             this.earLength = earLength;
+         }
+     }
+
+     let rabbit = new Rabbit("White Rabbit", 10);
+     let animal = new Animal("Animal");
+     alert(rabbit instanceof Rabbit);       //true
+     alert(rabbit instanceof Animal);       //true
+     alert(rabbit instanceof Object);        //true
+     alert(animal instanceof Rabbit);        //false
+     alert(animal instanceof Animal);        //true
+     alert(animal instanceof Object);        //true
+</script>
+</body>
+</html>

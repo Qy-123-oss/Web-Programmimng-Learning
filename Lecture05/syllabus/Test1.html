@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="app" style="width: 100px; height: 100px; background-color: #68432b">
+
+</div>
+<script>
+    let timer1 = setInterval(function () {
+        app.style.backgroundColor = '#' + Math.random().toString(16).substr(-6);
+    }, 1000);
+
+    setTimeout(function () {
+        clearInterval(timer1);
+    }, 5000);
+
+</script>
+
+</body>
+</html>

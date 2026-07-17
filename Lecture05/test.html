@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script>
+        //1-10
+        /*let i = 1;
+        while(i <= 10){
+            console.log(i);
+            i++;
+        }*/
+
+        /*let i = 1;
+        do{
+            console.log(i);
+            i++;
+        } while(i <= 10);*/
+
+        /*for(let i = 1; i <= 10; i++){
+            console.log(i);
+        }*/
+
+        //1 + 2 +... 100
+        /*let sum = 0;
+        for(let i = 1; i <= 100; i++){
+            sum += i;
+        }
+        console.log(sum);*/
+
+        //输出斐波那契数列，直到大于1000
+        /*let a = 1, b = 1;
+        console.log(a);
+        console.log(b);
+        let c = 2;
+        while(c <= 1000){
+            c = a + b;
+            a = b;
+            b = c;
+            console.log(c);
+        }*/
+
+        //循环嵌套
+        /*for (let i = 0; i <= 9; i++){
+            for (let j = 0; j <= 9; j++){
+                console.log(`${i} * ${j} = ${i * j}`)
+            }
+        }*/
+
+        //1!+2!+...10!
+        /*let sum = 0;
+        let item;
+        for (let i = 1; i <= 10; i++) {
+            item = 1;
+            for (let j = 1; j <= i; j++) {
+                item *= j;
+            }
+            sum += item;
+        }
+        console.log(sum);*/
+
+        /*let sum = 0;
+        let item = 1;
+        for (let i = 1; i <= 10; i++) {
+            item *= i;
+            sum += item;
+        }
+        console.log(sum);*/
+
+        /*for (let i = 0; i < 10; i++) {
+            if (i === 3) {
+                continue;
+            }
+            console.log(i);
+        }*/
+
+        /*let number = +prompt("输入一个整数：");
+        let isPrime = true;
+        for (let i = 2; i < Math.sqrt(number); i++) {
+            if (number % i === 0) {
+                isPrime = false;
+                break;
+            }
+        }
+        if (isPrime){
+            console.log(`${number}是素数`);
+        } else {
+            console.log(`${number}不是素数`);
+        }*/
+
+        /*function isPrime(number){
+            for (let i = 2; i < Math.sqrt(number); i++) {
+                if (number % i === 0) {
+                    return false;
+                }
+            }
+            return true;
+        }*/
+
+        /*printEvenNumbers();
+        //...
+        printEvenNumbers();
+        //...
+        printEvenNumbers();
+
+        function printEvenNumbers() {
+            for (let i = 0; i < 10; i++) {
+                if (i % 2 === 0) {
+                    console.log('偶数')
+                }
+            }
+        }*/
+
+    </script>
+</head>
+<body>
+</body>
+</html>

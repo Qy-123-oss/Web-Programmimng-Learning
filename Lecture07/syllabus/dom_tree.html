@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM basics</title>
+</head>
+<body>
+<div>Begin</div>
+<table>
+    <caption>Persons</caption>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>1</td>
+        <td id="tom" name="tom" class="tom">Tom</td>
+        <td>NewYork</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>John</td>
+        <td>London</td>
+    </tr>
+    </tbody>
+    <tfoot>
+    <tr>
+        <td colspan="3">Two persons</td>
+    </tr>
+    </tfoot>
+</table>
+
+<script>
+    /*-------------------Basic DOM Objects----------------------*/
+    {
+        console.log(document.documentElement);   //<html>...</html>
+        console.log(document.body);             //<body>...</body>
+        console.log(document.head);             //<head>...</head>
+    }
+
+    /*-------------------Node Navigation-----------------------------------*/
+    {
+        for (let i = 0; i < document.body.childNodes.length; i++) {
+            console.log(document.body.childNodes[i]);                   // Text, div, text, Table, ..., script
+        }
+
+        console.log(document.body.childNodes[0] === document.body.firstChild);
+        console.log(document.body.childNodes[document.body.childNodes.length - 1] === document.body.lastChild);
+
+        // parent of <body> is <html>
+        console.log(document.body.parentNode === document.documentElement); // true
+
+        // after <head> goes <body>
+        console.log(document.head.nextSibling);             // HTMLBodyElement
+
+        // before <body> goes <head>
+        console.log(document.body.previousSibling);         // HTMLHeadElement
+
+    }
+
+    /*-------------------Element Navigation-----------------------------------*/
+    {
+        //children
+        for (let i = 0; i < document.body.children.length; i++) {
+            console.log(document.body.children[i]);                 //div, table, script
+        }
+
+        console.log(document.body.firstElementChild);               //<div>Begin</div>
+        console.log(document.body.lastElementChild);                //<script>...< /script>
+        console.log(document.body.parentElement);                   //<html>...</html>
+        console.log(document.body.nextElementSibling);              //null
+        console.log(document.body.previousElementSibling);          //<head>...</head>
+    }
+
+    /*-------------------Table DOM-----------------------------------*/
+    {
+        console.log(`Table DOM`);
+
+        //Get the table
+        let table = document.body.firstElementChild.nextElementSibling;
+        table = document.body.children[1];
+        table = document.body.childNodes[3];
+        console.log(table === table);
+
+        console.log(table.rows);                    //tr, tr, tr, tr
+        console.log(table.caption);                 //<caption>Persons</caption>
+        console.log(table.tHead);                   //<thead>...</thead>
+        console.log(table.tFoot);                   //<tfoot>...</tfoot>
+        console.log(table.tBodies);                 //<tbody>...</tbody>
+
+        let body = table.tBodies[0];
+        console.log(body.rows);                     //tr, tr
+
+        let row = body.rows[1];
+        console.log(row.cells);                     //td, td, td
+        console.log(row.sectionRowIndex);           //1
+        console.log(row.rowIndex);                  //2
+
+        let cell = row.cells[2];
+        console.log(cell.cellIndex);               //2
+    }
+
+
+</script>
+</body>
+</html>

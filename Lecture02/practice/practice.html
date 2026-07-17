@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Practice</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header>
+    <h1>
+        Lecture 02 Fundamentals
+    </h1>
+    <hr/>
+</header>
+<section class="choice">
+    <h3>Single choice</h3>
+    <ol>
+        <li>Which item is correct variable name?
+            <ol>
+                <li>for</li>
+                <li>n*b</li>
+                <li>51job</li>
+                <li>_task</li>
+            </ol>
+        </li>
+
+        <li></li>
+        <li></li>
+    </ol>
+</section>
+<section class="question">
+    <h3>Question</h3>
+    <ol type="1">
+        <li>Finish following jobs:
+            <ol type="a">
+                <li>Declare two variables: admin and name.</li>
+                <li>Assign the value "John" to name.</li>
+                <li>Copy the value from name to admin.</li>
+                <li>Show the value of admin using alert (must output “John”).</li>
+            </ol>
+        </li>
+        <li>Create a variable with the name of our planet. How would you name such a variable?</li>
+        <li>Create a variable to store the name of a current visitor to a website. How would you name that variable?
+        </li>
+        <li>Examine the following code:
+            <pre>
+                const birthday = '18.04.1982';
+                const age = someCode(birthday);
+            </pre>
+            Here we have a constant birthday date and the age is calculated from birthday with the help of some code (it
+            is not
+            provided for shortness, and because details don’t matter here). Would it be right to use upper case for
+            birthday?
+            For age? Or even for both?
+            <pre>
+                const BIRTHDAY = '18.04.1982'; // make uppercase?
+                const AGE = someCode(BIRTHDAY); // make uppercase?
+            </pre>
+        </li>
+        <li>What is the output of the script?
+            <pre>
+                let name = "Ilya";
+                alert( `hello ${1}` ); // ?
+                alert( `hello ${"name"}` ); // ?
+                alert( `hello ${name}` ); // ?
+            </pre>
+        </li>
+        <li>What are the final values of all variables a, b, c and d after the code below?
+            <pre>
+                let a = 1, b = 1;
+                let c = ++a; // ?
+                let d = b++; // ?
+            </pre>
+        </li>
+        <li>What are the values of a and x after the code below?
+            <pre>
+                let a = 2;
+                let x = 1 + (a *= 2);
+            </pre>
+        </li>
+        <li>What are results of these expressions?
+            <pre>
+                "" + 1 + 0
+                "" - 1 + 0
+                true + false
+                6 / "3"
+                "2" * "3"
+                4 + 5 + "px"
+                "$" + 4 + 5
+                "4" - 2
+                "4px" - 2
+                " -9 " + 5
+                " -9 " - 5
+                null + 1
+                undefined + 1
+                " \t \n" – 2
+            </pre>
+        </li>
+        <li>Here’s a code that asks the user for two numbers and shows their sum. It works incorrectly. The output in
+            the
+            example below is 12 (for default prompt values). Why? Fix it. The result should be 3.
+            <pre>
+                let a = prompt("First number?", 1);
+                let b = prompt("Second number?", 2);
+                alert(a + b); // 12
+            </pre>
+        </li>
+        <li>What will be the result for these expressions?
+            <pre>
+                5 > 4
+                "apple" > "pineapple"
+                "2" > "12"
+                undefined == null
+                undefined === null
+                null == "\n0\n"
+                null === +"\n0\n"
+            </pre>
+
+        </li>
+        <li>What is the code below going to output?
+            <pre>
+                alert( null || 2 || undefined );
+                alert( alert(1) || 2 || alert(3) );
+                alert( 1 && null && 2 );
+                alert( alert(1) && alert(2) );
+                alert( null || 2 && 3 || 4 );
+            </pre>
+        </li>
+    </ol>
+</section>
+</body>
+</html>

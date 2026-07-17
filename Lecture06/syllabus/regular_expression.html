@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Regular Expression</title>
+</head>
+<body>
+<script>
+    /*----------------Create RE object-----------------*/
+    {
+        //Use new RegExp(pattern,modifiers);
+        //i:case-insensitive
+        //g:looks for all matches
+        //m:multiline mode
+        //u:unicode
+        let str = "We will, we will rock you";
+        let re = new RegExp('we', 'gmi');
+        console.log(str.match(re));               // We,we (an array of 2 substrings that match)
+
+        //Shorter way: /pattern/modifiers;
+        console.log(str.match(/we/gmi));          // We,we (an array of 2 substrings that match)
+
+        // no flag g
+        console.log("We will, we will".replace(/we/i, "I")); // I will, we will
+
+        // with flag g
+        console.log("We will, we will".replace(/we/ig, "I")); // I will, I will
+
+        str = "I love JavaScript";
+        let regexp = /LOVE/i;
+        console.log(regexp.test(str));                        // true
+
+        str = `1st place: Winnie
+                2nd place: Piglet
+                3rd place: Eeyore`;
+
+        console.log(str.match(/\d/gm));                 // 1, 2, 3
+
+        str = "A ბ ㄱ";
+        console.log(str.match(/\p{L}/gu));              // A,ბ,ㄱ
+        console.log(str.match(/\p{L}/g));               // null
+    }
+
+    /*------------------Character classes---------------------*/
+    {//\d:a character from 0 to 9.
+        //\s includes spaces, tabs \t, newlines \n and few other rare characters, such as \v, \f and \r.
+        //\w A “wordly” character: either a letter of Latin alphabet or a digit or an underscore _.
+        //\b Word boundary
+        str = "+7(903)-123-45-67";
+        console.log(str.match(/\d/));           // 7
+        console.log(str.match(/\d/g));          // [7,9,0,3,1,2,3,4,5,6,7]
+        console.log(str.match(/\d/g).join('')); // 79031234567
+
+        str = "Is there CSS4?";
+        let regexp = /CSS\d/;
+        console.log(str.match(regexp));                       // CSS4
+        console.log("I love HTML5!".match(/\s\w\w\w\w\d/));   // ' HTML5'
+
+        //Inverse classes
+        //\D:Non-digit: any character except \d, for instance a letter.
+        //\S:Non-space: any character except \s, for instance a letter.
+        //\W:Non-wordly character: anything but \w, e.g a non-latin letter or a space.
+        console.log(str.match(/\d/g).join(''));           // 79031234567
+        console.log(str.replace(/\D/g, ""));              // 79031234567
+
+        //A dot is “any character”
+        console.log("Z".match(/./));                  // Z
+
+        regexp = /CS.4/;
+        console.log("CSS4".match(regexp));            // CSS4
+        console.log("CS-4".match(regexp));            // CS-4
+        console.log("CS 4".match(regexp));            // CS 4 (space is also a character)
+
+        console.log("Hello, Java!".match(/\bJava\b/)); // Java
+        console.log("Hello, JavaScript!".match(/\bJava\b/)); // null
+    }
+
+    /*-----------------Anchors---------------------------*/
+    {   //The caret ^ matches at the beginning of the text, and the dollar $ – at the end.
+        str1 = "Mary had a little lamb";
+        console.log(/^Mary/.test(str1));              // true
+
+        str1 = "its fleece was white as snow";
+        console.log(/snow$/.test(str1));              // true
+
+        //Testing for a full match
+        let goodInput = "12:34";
+        let badInput = "12:345";
+
+        regexp = /^\d\d:\d\d$/;
+        console.log(regexp.test(goodInput));          // true
+        console.log(regexp.test(badInput));           // false
+    }
+
+    /*------------Escaping, special characters---------------*/
+    {//.
+        console.log("Chapter 5.1".match(/\d\.\d/));           // 5.1 (match!)
+        console.log("Chapter 511".match(/\d\.\d/));           // null (looking for a real dot \.)
+
+        //()
+        console.log("function g()".match(/g\(\)/));           // "g()"
+
+        //\ and /
+        console.log("1\\2".match(/\\/));                      // '\'
+        console.log("/".match(/\//));                         // '/'
+
+        //Example
+        let regStr = "\\d\\.\\d";
+        console.log(regStr);                                  // \d\.\d (correct now)
+        regexp = new RegExp(regStr);
+        console.log("Chapter 5.1".match(regexp));             // 5.1
+    }
+
+    /*--------------------Sets and ranges [...]------------------*/
+    {//sets[...]
+        // find [t or m], and then "op"
+        alert("Mop top".match(/[tm]op/gi));             // "Mop", "top"
+        alert("Voila".match(/V[oi]la/));                // null, no matches
+
+        //ranges[...-...].
+        alert("Exception 0xAF".match(/x[0-9A-F][0-9A-F]/g)); // xAF
+
+        //Excluding ranges
+        alert("alice15@gmail.com".match(/[^\d\sA-Z]/gi)); // @ and .
+    }
+
+    /*-----------------Quantifiers-----------------------*/
+    {//Quantity {n}
+        alert("I'm 12345 years old".match(/\d{5}/)); //  "12345"
+        alert("I'm not 12, but 1234 years old".match(/\d{3,5}/)); // "1234"
+        alert("I'm not 12, but 345678 years old".match(/\d{3,}/)); // "345678"
+
+        //Example
+        let str = "+7(903)-123-45-67";
+        let numbers = str.match(/\d{1,}/g);
+        alert(numbers);                             // 7,903,123,45,67
+
+        //Shorthands
+        //+, same as {1,}
+        alert(str.match(/\d+/g));                   // 7,903,123,45,67
+        //? means "zero or one", the same as {0,1}.
+        str = "Should I write color or colour?";
+        alert(str.match(/colou?r/g));               // color, colour
+        //* means "zero or more"
+        alert("100 10 1".match(/\d0*/g));         // 100, 10, 1
+        alert("100 10 1".match(/\d0+/g));         // 100, 10
+
+        //Examples
+        alert("0 1 12.345 7890".match(/\d+\.\d+/g)); // 12.345
+        alert("<body> ... </body>".match(/<[a-z]+>/gi)); // <body>
+        alert("<h1>Hi!</h1>".match(/<[a-z][a-z0-9]*>/gi)); // <h1>
+        alert("<h1>Hi!</h1>".match(/<\/?[a-z][a-z0-9]*>/gi)); // <h1>, </h1>
+    }
+
+    /*--------------------Capturing groups-----------------*/
+    {
+        //() group
+        alert('Gogogo now!'.match(/(go)+/ig));          // "Gogogo"
+
+        let regexp = /(\w+\.)+\w+/g;
+        alert("site.com my.site.com".match(regexp));    // site.com,my.site.com
+
+        regexp = /[-.\w]+@([\w-]+\.)+[\w-]+/g;
+        alert("my@mail.com @ his@site.com.uk".match(regexp));   // my@mail.com, his@site.com.uk
+
+    }
+
+    /*-----------------------OR--------------------------*/
+    {
+        //Use | donate or
+        let regexp = /html|php|css|java(script)?/gi;
+        let str = "First HTML appeared, then CSS, then JavaScript";
+        alert(str.match(regexp));                               // 'HTML', 'CSS', 'JavaScript'
+
+        regexp = /([01]\d|2[0-3]):[0-5]\d/g;
+        alert("00:00 10:10 23:59 25:99 1:2".match(regexp));     // 00:00,10:10,23:59
+    }
+
+    /*------------------Methods of RegExp and String--------*/
+    {
+        //Match(): finds matches for regexp in the string str.
+        let str = "I love JavaScript";
+        let result = str.match(/Java(Script)/);
+        alert(result[0]);     // JavaScript (full match)
+        alert(result[1]);     // Script (first capturing group)
+        alert(result.length); // 2
+        alert(result.index);  // 7 (match position)
+        alert(result.input);  // I love JavaScript (source string)
+
+        //Split() splits the string using the regexp (or a substring) as a delimiter.
+        alert('12-34-56'.split('-'));       // array of ['12', '34', '56']
+        alert('12, 34, 56'.split(/,\s*/));  // array of ['12', '34', '56']
+
+        //Search() returns the position of the first match or -1 if none found:
+        str = "A drop of ink may make a million think";
+        alert(str.search(/ink/i));          // 10 (first match position)
+
+        //Replace() search and replace string.
+        alert('12-34-56'.replace("-", ":"));    // 12:34-56
+        alert('12-34-56'.replace(/-/g, ":"));   // 12:34:56
+
+        //ReplaceAll() replaces all occurrences of a string.
+        alert('12-34-56'.replaceAll("-", ":")); // 12:34:56
+
+        //Regexp.exec(str) returns a match for regexp in the string str. Unlike previous methods, it’s called on a regexp, not on a string.
+        str = 'More about JavaScript';
+        regexp = /javascript/ig;
+        console.log(regexp.exec(str));                 //['JavaScript', index: 11, input: 'More about JavaScript', groups: undefined]
+        regexp.lastIndex = 12;
+        console.log(regexp.exec(str));                //null
+
+
+        //Regexp.test(str) looks for a match and returns true/false whether it exists.
+        str = "I love JavaScript";
+        // these two tests do the same
+        alert(/love/i.test(str));                       // true
+        alert(str.search(/love/i) != -1);               // true
+
+        str = "Bla-bla-bla";
+        alert(/love/i.test(str));                       // false
+        alert(str.search(/love/i) != -1);               // false
+
+        let regexp = /love/gi;
+        str = "I love JavaScript";
+        // start the search from position 10:
+        regexp.lastIndex = 10;
+        alert(regexp.test(str));                        // false (no match)
+    }
+</script>
+</body>
+</html>

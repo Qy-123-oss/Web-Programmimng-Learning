@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Type</title>
+</head>
+<body>
+<script>
+    /*--------------------Number----------------*/
+
+    //Ways to write a number
+    /*let n = 123;
+    n = 12.345;                       //Any literal value has a type
+    alert(typeof n);*/
+    /*
+    let billion = 1000000000;
+    let billion = 1_000_000_000;
+    let billion = 1e9;                  // 1 billion, literally: 1 and 9 zeroes
+    */
+
+    /*
+    let mcs = 1e-6;
+    let mсs = 0.000001;
+    */
+
+    //Hex, binary and octal numbers
+    /*
+    alert( 0xff );          // 255
+    alert( 0xFF );          // 255 (the same, case doesn't matter)
+
+    let a = 0b11111111;     // binary login of 255
+    let b = 0o377;          // octal login of 255
+    */
+
+
+    /*alert( 1 / 0 );                     // Infinity
+    alert(Infinity);*/                    // Infinity
+
+    /*alert( NaN + 1 );                   // NaN
+    alert( 3 * NaN );                   // NaN
+    alert( "not a number" / 2 - 1 );*/    // NaN
+
+    /*const bigInt = 1234567890123456789012345678901234567890n;
+    alert(bigInt)*/
+
+    /*--------------------String----------------*/
+    /*let str = "Hello";
+    let str2 = 'Single quotes are ok too';
+    let phrase = `can embed another ${str}`;    /!*Recommended!*!/
+    */
+
+    /*let name = "John";
+    // embed a variable
+    alert(`Hello, ${name}!`);           // Hello, John!
+
+    // embed an expression
+    alert(`the result is ${1}`);        // the result is 1
+    alert(`the result is ${1 + 2}`);    // the result is 3
+    */
+
+    /*--------------------Boolean----------------*/
+    /*
+    let nameFieldChecked = true; // yes, name field is checked
+    let ageFieldChecked = false; // no, age field is not checked
+    */
+
+    /*
+    let isGreater = 4 > 1;
+    alert( isGreater ); // true (the comparison result is "yes")
+    */
+
+    /*--------------------Null----------------*/
+    /*let age = null;
+    */
+
+    /*--------------------Undefined----------------*/
+    /*
+    let age;
+    alert(age); // shows "undefined"
+    */
+
+    /*
+    let age = 100;
+    // change the value to undefined
+    age = undefined;
+    alert(age); // "undefined"
+    */
+
+    /*--------------------Object----------------*/
+    /*
+    let emptyObject = {};
+    let person = {"name": "Clark", "surname": "Kent", "age": "36"};
+     */
+    // For better reading
+    /*
+    let car = {
+        "modal": "BMW X3",
+        "color": "white",
+        "doors": 5
+    };*/
+
+    //Quotation can be omitted if name is valid.
+    /*
+    let car = {
+        modal: "BMW X3",
+        color: "white",
+        doors: 5
+    };
+    */
+
+    /*--------------------Function----------------*/
+    /*
+    let greeting = function () {
+        return "Hello World!";
+    };
+
+    // Check the type of greeting variable
+    alert(greeting());     // Output: Hello World!
+    */
+
+    /*--------------------Array----------------*/
+    /*
+    let colors = ["Red", "Yellow", "Green", "Orange"];
+    let cities = ["London", "Paris", "New York"];
+
+    alert(colors[0]);   // Output: Red
+    alert(cities[2]);   // Output: New York
+    */
+
+    /*--------------------Type of Operator----------------*/
+    /*
+    // Numbers
+    console.log(typeof 15);         // Returns: "number"
+    console.log(typeof 42.7);       // Returns: "number"
+    console.log(typeof 2.5e-4);     // Returns: "number"
+    console.log(typeof Infinity);   // Returns: "number"
+    console.log(typeof NaN);        // Returns: "number". Despite being "Not-A-Number"
+
+    // Strings
+    console.log(typeof '');         // Returns: "string"
+    console.log(typeof 'hello');    // Returns: "string"
+    console.log(typeof '12');       // Returns: "string". Number within quotes is typeof string
+
+    // Booleans
+    console.log(typeof true);       // Returns: "boolean"
+    console.log(typeof false);      // Returns: "boolean"
+
+    // Undefined
+    console.log(typeof undefined);                  // Returns: "undefined"
+    console.log(typeof undeclaredVariable);         // Returns: "undefined"
+
+    // Objects
+    console.log(typeof {name: "John", age: 18});    // Returns: "object"
+
+    // Arrays
+    console.log(typeof [1, 2, 4]);          // Returns: "object"
+
+    // Functions
+    console.log(typeof function () {
+    });                                     // Returns: "function"
+
+    console.log(typeof Math);               // "object"
+
+    console.log(typeof null);               // "object"
+
+    console.log(typeof alert);              // "function"
+    */
+
+    /*--------------------Type Conversion----------------*/
+    /*
+    let value = true;
+    alert(typeof value);        // boolean
+    value = String(value);      // now value is a string "true"
+    alert(typeof value);        // string
+    */
+
+
+    /*
+    let str = "123";
+    alert(typeof str);          // string
+    let num = Number(str);      // becomes a number 123
+    alert(typeof num);          // number
+    */
+
+    /*
+    let age = Number("an arbitrary string instead of a number");
+    alert(age);                 // NaN, conversion failed
+    */
+
+    /*
+    alert( "6" / "2" );         // 3, strings are converted to numbers
+    */
+
+    /*
+    alert( Number("   123   ") ); // 123
+    alert( Number("123z") );      // NaN (error reading a number at "z")
+    alert( Number(true) );        // 1
+    alert( Number(false) );       // 0
+    alert( Number(undefined) );   // NaN
+    alert( Number(null) );        // 0
+    alert( Number(NaN) );         // NaN
+    */
+
+    /*
+    alert( Boolean(1) );            // true
+    alert( Boolean(3) );            // true
+    alert( Boolean(0) );            // false
+    alert( Boolean("hello") );      // true
+    alert( Boolean("") );           // false
+    alert( Boolean("0") );          // true
+    alert( Boolean(" ") );          // spaces, also true (any non-empty string is true)
+    alert( Boolean([]));            // true
+    alert( Boolean({}));            // true
+    alert( Boolean(function(){}));  // true
+    alert( Boolean(NaN));           // false
+    alert( Boolean(undefined));     // false
+    alert( Boolean(null));          // false
+    */
+</script>
+</body>
+</html>

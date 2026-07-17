@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Statements</title>
+</head>
+<body>
+<script>
+    /*----------------Why function?----------------------*/
+    /*let sum = 0;
+    for (let i = 0; i < 100; i++) {
+        if (i % 2 === 0){
+            sum += i;
+        }
+    }
+    console.log(`Sum is ${sum}`);
+
+    //some code;
+
+    let sum = 0;
+    for (let i = 0; i < 100; i++) {
+        if (i % 2 === 0){
+            sum += i;
+        }
+    }
+    console.log(`Sum is ${sum}`);
+
+    //some code
+
+    let sum = 0;
+    for (let i = 0; i < 100; i++) {
+        if (i % 2 === 0){
+            sum += i;
+        }
+    }
+    console.log(`Sum is ${sum}`);*/
+
+    /*function sum() {
+        let sum = 0;
+        for (let i = 0; i < 100; i++) {
+            if (i % 2 === 0) {
+                sum += i;
+            }
+        }
+        console.log(`Sum is ${sum}`);
+    }
+
+    sum();
+
+    //some code
+
+    sum();
+
+    //some code
+
+    sum();*/
+
+    /*-------------Function declaration--------------*/
+    /*function functionName(parameters) {
+        // code to be executed
+    }*/
+
+    /*function mul(a, b) {
+        return a * b;
+    }
+
+    console.log(mul(3, 4));*/
+
+    //TODO
+
+    /* //Function is a value
+    function sayHi() {
+        alert("Hello");
+    }
+
+    alert(sayHi); // shows the function code
+
+    let greeting = sayHi;    // (2) copy
+    greeting(); // Hello     // (3) run the copy (it works)!
+    sayHi(); // Hello    //     this still works too (why wouldn't it)
+    */
+
+
+    //Function declaration
+    /*function sayHi() {
+        alert("Hello");
+    }
+    sayHi();*/
+
+    //Function expression
+    /*let sayHi = function(){
+        alert("Hello");
+    };
+    sayHi();*/
+
+    //Difference
+    /*sayHi();          //Hello, function hoisting
+    function sayHi() {
+        alert("Hello");
+    }*/
+
+    /*sayHi();          // Cannot access 'sayHi' before initialization
+    let sayHi = function(){
+        alert("Hello");
+    };*/
+
+    //Function can be repeated.
+
+    /*sayHi();
+    function sayHi(){
+        alert("Hello");
+    }
+
+    function sayHi(){
+        alert("Hi");
+    }*/
+
+
+    //We can define one function in another function
+    /*function greeting(){
+        function sayHi(){
+            alert("Hello");
+        }
+        sayHi();
+    }
+    greeting();     //"Hello"
+    sayHi();        //error*/
+
+    /*----------------Function invoking------------------*/
+    /*functionName([arguments]);*/
+
+    function sayHi() {   //Declaration
+        alert("Hello");
+    }
+
+    sayHi();             //Calling*/
+
+    //callback function
+    /*function ask(question, yes, no) {
+        if (confirm(question)) {
+            yes();
+        } else{
+            no();
+        }
+    }
+
+    function showOk() {
+        alert("You agreed.");
+    }
+
+    function showCancel() {
+        alert("You canceled the execution.");
+    }
+
+    ask("Do you agree?", showOk, showCancel);*!/
+*/
+    /*ask(
+        "Do you agree?",
+        function() { alert("You agreed."); },
+        function() { alert("You canceled the execution."); }
+    );*/
+
+    //Return value
+    /*
+    function sum(a, b) {
+        return a + b;
+    }
+    let result = sum(1, 2);
+    alert(result);          // 3*/
+
+    /*function sum(a, b) {
+        console.log(a + b);
+    }
+    alert(sum(1, 2));      //undefined*/
+
+    /*function sum(a, b) {
+        console.log(a + b);
+        return;            //return undefined
+    }*/
+
+
+    /* function sum(a, b) {
+         return              //no break line after return
+         a + b
+     }
+     alert(sum(1,2))         //undefined*/
+
+
+    /*function checkAge(age) {
+        if (age >= 18) {
+            return true;
+        } else {
+            return confirm('Do you have permission from your parents?');
+        }
+    }
+
+    function showMovie(age) {
+        if (!checkAge(age)) {
+            return;
+        }
+
+        alert("Showing you the movie"); // (*)
+        // ...
+    }
+
+    let age = prompt('How old are you?', 18);
+    showMovie(age);*/
+
+    /*----------Parameters and arguments-----------------*/
+
+    function sum(a, b) {    //a and b are parameters
+        return a + b;
+    }
+
+    let result = sum(1, 2, 3);  //1 and 2 are arguments
+
+
+    /*//Number of arguments can be different with parameters
+    function sum(a, b) {
+        return a + b;
+    }
+
+    alert(sum(1, 2));           //3
+    alert(sum(1, 2, 3));        //3
+    alert(sum(1));              //NaN
+    */
+
+    /*
+    function sum(a, b=4) {  //b is default parameter
+        return a + b;
+    }
+
+    alert(sum(1, 2));   //3
+    alert(sum(1));      //5
+    */
+
+    /*//How to avoid illegal argument?
+
+    function sum(a, b) {
+        return a + b;
+    }
+    alert(sum(2));          //NaN
+    */
+
+    /*
+    function sum(a, b) {
+        if (!a){
+            return;
+        }
+        if (!b){
+            return;
+        }
+        return a + b;
+    }
+    alert(sum(2));
+    alert(sum(0, 2));
+    */
+
+    /*
+    function sum(a, b) {
+        // + has high priority than ||
+        return (a || 0) + (b || 0);
+    }
+    alert(sum(2));
+    */
+
+
+    /*
+    // || treat 0 as false
+    function mul(a, b) {
+        // + has high priority than ||
+        return (a || 1) * (b || 1);
+    }
+    alert(mul(2));              //2
+    alert(mul(0, 2));           //Wrong?
+    */
+
+    /* //Final solution
+    function mul(a, b) {
+        return (a ?? 1) * (b ?? 1);
+    }
+    alert(mul(2));
+    alert(mul(0, 2));
+    */
+
+    //Rest parameters
+    /*
+    function mul(...paras) {
+        let acc = 1;
+        for (let i = 0; i < paras.length;  i++){
+            acc *= paras[i];
+        }
+        return acc;
+    }
+    alert(mul(1, 2));
+    alert(mul(2, 3, 4));
+    */
+
+    /*
+    function mul(...paras, a) {}
+    */
+
+    /*-----------Function Object----------------------*/
+    //name and length
+    /*
+    function sum(a, b) {
+        return (a || 0) + (b || 0);
+    }
+    alert(sum.name);    //return name of function
+    alert(sum.length);  //return number of parameters(rest parameter excluded)
+    */
+
+    //Custom properties
+    /*
+    function sum(a, b) {
+        sum.info = `Sum of ` + sum.info + ` is ${(a || 0) + (b || 0)}`;
+        return sum.info;
+    }
+    sum.info = "1 and 2";
+    alert(sum(1, 2));
+    */
+
+    /*--------------------Arrow function-------*/
+    /*
+    function sum(a, b) {
+        return (a || 0) + (b || 0);
+    }
+    alert(sum(1, 3));
+    */
+
+    /*
+    let sum = (a, b)=> (a || 0) + (b || 0);
+    alert(sum(1, 3));
+    */
+
+    //If no parameters, () is still needed.
+    /*
+    let sayHi = ()=>alert("Hi");
+    sayHi();
+    */
+
+    //If has multilines in function body,{} is needed.
+    /*
+    let checkAge = (age)=>{
+        if (age >= 18) {
+            return true;
+        } else {
+            return confirm('Do you have permission from your parents?');
+        }
+    }
+    */
+
+    /*-----------------Function Scope-----------------------*/
+
+    /*let a = 1;                                //Global variable
+    function fun1() {
+        let b = 2;                              //Outer variable for fun2()
+        alert(a);                               //1
+        alert(b);                               //2
+
+        function fun2() {
+            let c = 3;                          //Local variable
+            alert(a);                           //1
+            alert(b);                           //2
+            alert(c);                           //3
+        }
+        fun2();
+    }
+    fun1();
+    alert(a);                                   //1, window.a
+    alert(b);                                   //error
+    alert(c); */                                //error
+
+
+
+    /*let a = 1;
+    let fun=function() {
+        let a = 4;
+        alert(a)                            //4
+    }();
+    alert(a);*/                               //1
+
+
+    /*
+    if (true) {
+        let test = true;
+    }
+    alert(test);                            //error, test is not defined
+    */
+
+    /*
+    if (true) {
+        var test = true;
+    }
+    alert(test);                            //true,cause var has no block scope
+    */
+
+    /*
+    var test = true;
+    var test = true;
+    alert(test);                            //true, variable can be redeclared with 'var'
+    */
+
+    /*
+    let test = true;
+    let test = true;
+    alert(test);
+    */                                      //Error, variable can be redeclared with 'let'
+
+    /*
+    test = true;
+    alert(test);                            //True, with 'var', variable can be hoisted.
+    var test;
+    */
+
+    /*
+    test = true;
+    alert(test);                            //Error, with 'let', variable can not be hoisted.
+    let test;
+    */
+
+    //Closure
+    /*
+    function add() {
+        let counter = 0;
+        counter++;
+        console.log(counter);
+    }
+    add();                                  //1
+    add();                                  //1
+    add();                                  //1
+    */
+
+    /*
+    let counter = 0;
+    function add() {
+        counter++;
+        console.log(counter);
+    }
+    add();                                  //1
+    add();                                  //2
+    add();                                  //3
+    */
+
+    /*
+    let add = function () {
+        let counter = 0;
+        return function () {
+            console.log(++counter);
+        }
+    };
+    add();                                  //1
+    add();                                  //2
+    add();                                  //3
+    */
+
+    /*!function () {
+        let number = 50;
+        window.increase = function () {
+            number += 1;
+            console.log(number);
+        };
+
+        window.decrease = function () {
+            number -= 1;
+            console.log(number);
+        }
+    }();
+
+    increase();
+    decrease();
+    increase();*/
+
+</script>
+</body>
+</html>

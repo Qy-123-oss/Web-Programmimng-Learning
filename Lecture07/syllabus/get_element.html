@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Get element</title>
+</head>
+<body>
+<div id="first" class="primary">Begin</div>
+<table>
+    <caption>Persons</caption>
+    <thead>
+    <tr class="primary">
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>1</td>
+        <td>Tom</td>
+        <td>NewYork</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>John</td>
+        <td>London</td>
+    </tr>
+    </tbody>
+    <tfoot>
+    <tr>
+        <td colspan="3">Two persons</td>
+    </tr>
+    </tfoot>
+</table>
+<form action="">
+    <label>
+        <input type="radio" name="choice">
+    </label>first
+    <label>
+        <input type="radio" name="choice">
+    </label>second
+    <label>
+        <input type="radio" name="choice">
+    </label>third
+</form>
+<script>
+    /*-------------------------Get by ID-----------*/
+    {
+        //Directly with id
+        console.log(first);             //<div id="first" class="primary">Begin</div>
+
+        let firstNode = document.getElementById("first");
+        console.log(firstNode);         //<div id="first" class="primary">Begin</div>
+    }
+
+    /*-------------------------Get Elements-----------*/
+    {
+        //Get elements by class
+        console.log(document.getElementsByClassName('primary'));            //[div#first.primary, tr.primary]
+
+        //Get elements by tag
+        console.log(document.getElementsByTagName('tr'));                   //[tr.primary, tr, tr, tr]
+
+        //Get elements by name
+        console.log(document.getElementsByName('choice'));                  //[input, input, input]
+    }
+
+    /*-----------------------Use Query------------------------*/
+    {
+        //querySelector()
+        console.log(document.querySelector('.primary'));            //<div id="first" class="primary">Begin</div>
+        console.log(document.querySelector('#first'));              //<div id="first" class="primary">Begin</div>
+        console.log(document.querySelector('tr'));                  //<tr class="primary">...</tr>
+
+        //querySelectorAll()
+        console.log(document.querySelectorAll('.primary'));            //[div#first.primary, tr.primary]
+        console.log(document.querySelectorAll('#first'));              //[div#first.primary]
+        console.log(document.querySelectorAll('tr'));                  //[tr.primary, tr, tr, tr]
+        console.log(document.querySelectorAll(
+            'tr[class="primary"] th:nth-child(2)'));                  //[th]
+    }
+</script>
+</body>
+</html>

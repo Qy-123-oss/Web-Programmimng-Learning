@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Modular</title>
+</head>
+<body>
+<script type="module">
+    import {sayHello} from "./module2.js";          //./ and js is needed
+    sayHello('Tom');
+</script>
+
+<script type="module">
+    let user = "John";                                //only can be access inside
+</script>
+
+<script type="module">
+    alert(user);                                      // Error: user is not defined
+</script>
+
+<script type="module">
+    import {sayHi} from "./module1.js";               //This won't make the module1 alert executed
+</script>
+
+<script type="module">
+    alert(this);                                     //undefined
+</script>
+
+<script type="module">
+    import {sayHi, sayBye} from "./module3.js";       //import two variables
+</script>
+
+<script type="module">
+    import * as say from "./module3.js";              //import *
+    say.sayHi('Jerry');
+</script>
+
+<script type="module">
+    import {sayHi as hi, sayBye as bye} from './module3.js';
+
+    hi('John'); // Hello, John!
+    bye('John'); // Bye, John!
+</script>
+
+<script type="module">
+    import User from './module4.js';                //import a class
+    new User('John');
+</script>
+</body>
+</html>

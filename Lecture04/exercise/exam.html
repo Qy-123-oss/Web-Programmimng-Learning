@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="../../css/exam.css">
+</head>
+<body>
+<section>
+    <header>
+        <h3>Single Choice Question</h3>
+    </header>
+    <ol>
+        <li>
+            In a function, which statement is used to return a value?
+            <ol>
+                <li>return</li>
+                <li>break</li>
+                <li>continue</li>
+                <li>var</li>
+            </ol>
+        </li>
+        <li>
+            About function, which statement is NOT correct
+            <ol>
+                <li>Function always returns value</li>
+                <li>Function is a value or object</li>
+                <li>Function has no block scope</li>
+                <li>Function name is optional</li>
+            </ol>
+        </li>
+        <li>
+            The variable defined in the function is
+            <ol>
+                <li>Local variable</li>
+                <li>Global variable</li>
+                <li>Parameter</li>
+                <li>Outer variable</li>
+            </ol>
+        </li>
+        <li>
+            About the var keyword, which statement is NOT correct?
+            <ol>
+                <li>'var' is a keyword</li>
+                <li>'var' variables has block scope</li>
+                <li>'var' variables cannot be redeclared</li>
+                <li>'var' variables can be declared below their use</li>
+            </ol>
+        </li>
+        <li>
+            What is the difference between var and let
+            <ol>
+                <li>var is global, let is local</li>
+                <li>var is block scope, let is function scope</li>
+                <li>var is hoisted, let is not</li>
+                <li>var is redeclarable, let is not</li>
+            </ol>
+        </li>
+        <li>
+            About the arrow function, which one statement is NOT correct?
+            <ol>
+                <li>Arrow function is still a function</li>
+                <li>Arrow function has no block scope</li>
+                <li>Arrow function has 'this' object</li>
+                <li>Arrow function has no 'arguments' object</li>
+            </ol>
+        </li>
+        <li>
+            Result of the code: "let sum = new Function('a', 'b', 'return a + b');alert(sum(1, 2));" is
+            <ol>
+                <li>3</li>
+                <li>NaN</li>
+                <li>1</li>
+                <li>undefined</li>
+            </ol>
+        </li>
+        <li>
+            Which of the following is the result of the code if user input 10?
+            <pre>
+                <code>
+                    let age = prompt("What is your age?", 18);
+                    let welcome = (age < 18) ?
+                      () => alert('Hello') :
+                      () => alert("Greetings!");
+                    welcome();
+                </code>
+            </pre>
+            <ol>
+                <li>Hello</li>
+                <li>Greetings!</li>
+                <li>undefined</li>
+                <li>NaN</li>
+            </ol>
+        </li>
+        <li>
+            What is the result of the code:
+            <pre>
+                <code>
+                    function sum(a, b) {
+                      return a + b;
+                    }
+                    alert(sum(1, 2) + sum(4, 5));
+                </code>
+            </pre>
+            <ol>
+                <li>12</li>
+                <li>NaN</li>
+                <li>9</li>
+                <li>3</li>
+            </ol>
+        </li>
+        <li>
+            What is the result of the code:
+            <pre>
+                <code>
+                    let userName = 'John';
+                    function showMessage() {
+                        let userName = "Bob";
+                        alert(userName);
+                    }
+                    showMessage();
+                    alert(userName);
+                </code>
+            </pre>
+            <ol>
+                <li>Bob John</li>
+                <li>Bob Bob</li>
+                <li>John John</li>
+                <li>Error</li>
+            </ol>
+        </li>
+        <li>
+            What is the result of the code if the use entered '3':
+            <pre>
+                <code>
+                    let num = prompt("Please enter a number");
+                    alert(`${num + 3}`);
+                </code>
+            </pre>
+            <ol>
+                <li>3</li>
+                <li>6</li>
+                <li>3+3</li>
+                <li>33</li>
+            </ol>
+        </li>
+    </ol>
+</section>
+<section>
+    <header>
+        <h3>True or False Question</h3>
+    </header>
+    <ol>
+        <li>Arrow functions do not have 'this' object.</li>
+        <li>Local variable is not accessible outside the function.</li>
+        <li>Function is a variable.</li>
+        <li>Function is a class.</li>
+        <li>Function is an object in JavaScript.</li>
+        <li>A parameter is the variable listed inside the parentheses in the function declaration</li>
+    </ol>
+</section>
+<section>
+    <header>
+        <h3>Definition of Term</h3>
+    </header>
+    <ol>
+        <li>IIFE</li>
+        <li>Arrow function</li>
+        <li>Function</li>
+        <li>This</li>
+    </ol>
+</section>
+<section>
+    <header>
+        <h3>Short Answer</h3>
+    </header>
+    <ol>
+        <li>What are the benefits of using a function?</li>
+        <li>How many types of variables which have different scopes?</li>
+        <li>Try to compare var with let.</li>
+    </ol>
+</section>
+</body>
+</html>

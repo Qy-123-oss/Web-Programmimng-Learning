@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number</title>
+</head>
+<body>
+<script>
+    /*---------------Methods of primitives---------*/
+    //Object wrapper
+    //String, Number, Boolean, Symbol and BigInt.
+    /*let str = "Hello";
+    alert(str.toUpperCase());           // HELLO
+
+    let n = 1.23456;
+    alert( n.toFixed(2) );   */           // 1.23*/
+
+    //null/undefined have no methods
+    /*
+    alert(null.test);                   // error
+    */
+
+    /*---------------------------Number-------------*/
+    //num.toString(base)
+    /*
+    alert(255..toString(16));           // ff
+    let num = 255;
+    alert(num.toString(16));            // ff
+    alert(num.toString(2)); */            // 11111111
+
+
+    /*
+    let num = 12.34;
+    alert(num.toFixed(1));              // "12.3"
+
+    let num = 12.36;
+    alert(num.toFixed(1));              // "12.4"
+
+    let num = 12.34;
+    alert(num.toFixed(5));              // "12.34000", added zeroes to make exactly 5 digits
+
+    alert(0.1 + 0.2 === 0.3);          // 0.30000000000000004, false
+
+    let sum = 0.1 + 0.2;
+    alert(sum.toFixed(2));             // "0.30"
+
+    alert( +sum.toFixed(2) );*/           // 0.3
+
+
+
+    //Tests: isFinite and isNaN
+    /*
+    alert(isNaN(NaN));              // true
+    alert(isNaN("str"));            // true
+
+    alert(NaN === NaN);             // false
+
+    alert(isFinite("15"));          // true
+    alert(isFinite("str"));         // false, because a special value: NaN
+    alert(isFinite(Infinity));      // false, because a special value: Infinity
+
+    let num = +prompt("Enter a number", '');
+    // will be true unless you enter Infinity, -Infinity or not a number
+    alert(isFinite(num));
+    */
+
+
+    //ParseInt and parseFloat
+    /*
+    alert(+'100');                  //100
+    alert(+"100px");                // NaN
+    alert(parseInt('100px'));       // 100
+    alert(parseFloat('12.5em'));    // 12.5
+
+    alert(parseInt('12.3'));        // 12, only the integer part is returned
+    alert(parseFloat('12.3.4'));    // 12.3, the second point stops the reading
+
+    alert(parseInt('a123'));        // NaN, the first symbol stops the process
+
+    alert(parseInt('0xff', 16));    // 255
+    alert(parseInt('ff', 16));*/      // 255, without 0x also works
+
+
+    //Math
+    /*
+    let num = 1.23456;
+    alert(num.toFixed(2));                  //1.23
+
+    alert(Math.PI);                         //Π
+    alert(Math.E);                          //e
+
+    alert(Math.round(num * 100) / 100);     //1.23
+
+    alert(Math.abs(-3));                    //3
+    alert(Math.sqrt(4));                    //2
+    alert(Math.floor(3.1));                 //3
+    alert(Math.ceil(3.6));                  //4
+    alert(Math.trunc(-3.62));               //-3
+    alert(Math.round(-3.62));               //-4
+    alert(Math.pow(3, 2));                  //9
+    alert(Math.min(3, 2));                  //2
+    alert(Math.max(3, 2));                  //3
+
+    alert(Math.random());                   //Random value between 0-1
+    alert(Math.round(Math.random() * 100));
+    alert(Math.round(Math.random() * 100) + 100);
+    */
+
+    //Write a function to generate random integer between a, b
+    function createRandom(a, b){
+        return Math.round(Math.random() * (b - a + 1)) + a;
+    }
+
+
+
+
+</script>
+</body>
+</html>

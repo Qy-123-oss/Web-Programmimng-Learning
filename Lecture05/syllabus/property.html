@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Property</title>
+</head>
+<body>
+<script>
+    /*--------------Create Object---------------*/
+    let user = new Object(); // "object constructor" syntax
+    let user = {};  // "object literal" syntax
+
+    /*--------------Properties------------------*/
+    let user = {        // an object
+        name: "John",   // by key "name" store value "John"
+        age: 30         // by key "age" store value 30
+    };
+    //Ways to access properties
+    alert(user.name);       //John
+    alert(user.age);        //30
+    alert(user['age']);     //30
+
+    //Property can be object too.
+    let person = {
+        name: "Tom",
+        age: 30,
+        size: {
+            height: 180.3,
+            weight: 82.2
+        }
+    };
+    alert(person.size.height);              //180.3
+    alert(person.size.weight);              //82.2
+
+    //We can add properties dynamically
+    user.isAdmin = true;
+    alert(user.isAdmin);    //true
+
+    //Dynamically remove properties
+    delete user.isAdmin;
+    alert(user.isAdmin);     //undefined*/
+
+    //If property name has many words(use space to separate),
+    //property name must be quoted.
+    let user = {
+        name: "John",
+        age: 30,
+        "likes birds": true         // multi-word property name must be quoted
+    };
+
+    /*alert(user.likes birds);      //error
+    alert(user['likes birds']);     //true*/
+
+    //How to access properties value with a function?
+    /*function showUserInfo(user, key){
+        return user[key];          //Can we use user.key?
+    }*/
+
+    //Property value shorthand
+    /*
+    function makeUser(name) {
+        return {
+            name,       // same as name: name
+            age: 30,
+        };
+    }*/
+
+
+    //Property name can be any string, number
+    /*
+    let obj = {
+        for: 1,
+        let: 2,
+        return: 3,
+        0: 4
+    };
+    alert(obj.for);                 //1
+    //alert(obj.0);                 //Error
+    alert(obj[0]);                  //4
+    alert(obj['0']);                //4
+    */
+
+    //Use 'in' to test properties
+    /*
+    alert('name' in user);              //true
+    alert(name in user);                //false
+    alert("n" in user);                 //false
+    */
+
+    //for...in loop
+    /*
+    for (let item in user){             //Don't use of,cause user is not iterable
+        alert(item);                    //name,age,like birds
+        alert(user[item]);              //John,30,true
+    }
+    */
+
+
+    /*--------------Object references and copying------------------*/
+    /*let admin = user;                    // Only copy the reference,not the object.
+    admin.name = "Peter";
+    alert(user.name);  */                  //Peter
+
+
+
+    /*let obj1 = {};
+    let obj2 = obj1;
+    alert(obj1 == obj2);                //true
+    alert(obj1 === obj2);*/               //true
+
+
+
+    /*let obj1 = {};
+    let obj2 = {};
+    alert(obj1 == obj2);                //false
+    alert(obj1 === obj2);               //false
+    */
+
+    //How to copy one object?
+    /*
+    let clone = {};                     // the new empty object
+
+    for (let key in user) {
+        clone[key] = user[key];
+    }
+    console.log(clone);
+    */
+
+    //What about this?
+    /*
+    let person = {
+        name: "Tom",
+        age: 30,
+        size: {
+            height: 180.3,
+            weight: 82.2
+        }
+    };
+
+    function deepClone(src) {
+        let dst = {};
+        for (let key in src) {
+            if (typeof src[key] !== 'object'){
+                dst[key] = src[key];
+            }else{
+                dst[key] = deepClone(src[key]);
+            }
+        }
+        return dst;
+    }
+
+    let newPerson = deepClone(person);
+    person.size.height = 179.3;
+    alert(newPerson.size.height);       //180.3
+    alert(person.size.height);          //179.3
+    */
+
+    /*---------------Garbage Collection-------------*/
+    let person = {
+        name: "John"
+    };
+    /*
+    person = null;                      //Garbage collector will junk the data and free the memory.
+    alert(person.name);                 //error
+    */
+
+    /*Use delete to remove property.
+    //delete person;                    //Error! Only property can be deleted.
+    delete person.name;
+    alert(person.name);                 //Undefined, name is removed.
+    alert(person);                      //Object is still kept.
+    */
+
+
+</script>
+</body>
+</html>

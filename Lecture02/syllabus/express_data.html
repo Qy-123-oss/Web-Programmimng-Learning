@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expressing Data</title>
+</head>
+<body>
+<script>
+    /*-----------------Introduction----------------------*/
+    /*let a = 4500.0 + 200.0 - (4030.0 + 200.0) * 0.01;
+    alert(a);*/
+
+    /*let baseSalary = 4500.0;
+    let bonus = 200.0;
+    let tax = (baseSalary + bonus) * 0.01;
+    let totalSalary = baseSalary + bonus - tax;
+    alert(totalSalary);*/
+    /*--------------Literal----------------------*/
+    /*4500.0, 223, "Hello", [],{},true*/
+
+    /*---------------Identifiers-------------------*/
+    //Good identifiers
+    /*id,sum,item,name,book
+    addItem,removeOption,showInfo,convertNumberToStr*/
+
+    //Legal but not recommended identifiers
+    //a, a1, a_1, $a2, 变量,
+    //studentNameOfThisUniversity, alert
+    /*let alert = 1;
+    alert(3);*/                      /*Not work now*/
+
+    //Illegal identifiers
+    //1a,%2,let,for,my name,a-b
+
+    /*---------------Common reserved words-------------------*/
+    /*for, while, if, else, switch, function
+    let,var,const, break,continue,case,catch,else,
+    break,delete,this,case,do,in,throw,with,
+    instanceof,try,finally,new,typeof,return*/
+
+    /*-------------------Variable----------------------*/
+    //let/var variable_name;
+    //variable_name = literal;
+
+    /*let/var variable_name = literal*/
+
+    /*alert("Hello");
+
+    let message = "Hello";
+    alert(message);*/
+
+    /*let message;
+    message = "Hello";
+    alert(message);*/
+
+    /*let message;
+    alert(message);*/                         /*Error:message is not defined*/
+
+    /*let message;
+    alert(message); */                  /*undefined*/
+
+    /*message = "Hello";
+    alert(message);*/                   /*It's work in non-strict mode.*/
+
+    /*let user = "John"
+        , age = 25
+        , message = "hello";*/
+
+    /*var message = "Hello";*/          /*Using var is an old-fashion way*/
+
+    /*let message = "Hello";
+    alert(message);
+    message = "World";
+    alert(message);*/                   /*Value of variable can be changed any time.*/
+
+    /*let a = 1;
+    let b = a;
+    a = 2;
+    alert(`a is ${a}`);
+    alert(`b is ${b}`);   */            /*Value of a variable can be assigned to another variable*/
+
+    /*var message = "Hello";
+    var message = "World"; */           /* Identifier 'message' has already been declared*/
+
+
+    /*-------------------Const----------------------*/
+    /*const COLOR_RED = "#F00";
+    COLOR_RED = "#FF0000"*/             /*Const value cannot be changed.*/
+
+
+</script>
+</body>
+</html>

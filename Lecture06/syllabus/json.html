@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON</title>
+</head>
+<body>
+<script>
+    /*---------------------Convert object to string-------------------*/
+    {
+        //How to convert an object to string?
+        let user = {
+            name: "John",
+            age: 30,
+        };
+
+        //One solution
+        user = {
+            name: "John",
+            age: 30,
+            toString() {
+                return `{name: "${this.name}", age: ${this.age}}`;
+            }
+        };
+        console.log(user);            // {name: "John", age: 30}
+
+        //Above solution is not convenient
+        //JSON.stringify(value, replacer, space)
+        //value:A value to encode.
+        //replacer:Array of properties to encode or a mapping function function(key, value).
+        //space:Amount of space to use for formatting
+        let student = {
+            name: 'John',
+            age: 30,
+            isAdmin: false,
+            courses: ['html', 'css', 'js'],
+            spouse: null
+        };
+        let json = JSON.stringify(student);
+        console.log(typeof json);                 // we've got a string!
+        console.log(json);
+        /* JSON-encoded object:
+        {
+          "name": "John",
+          "age": 30,
+          "isAdmin": false,
+          "courses": ["html", "css", "js"],
+          "spouse": null
+        }
+        */
+
+
+        //Support data types
+        console.log(JSON.stringify(1));           // 1
+        console.log(JSON.stringify('test'));      // "test". A string in JSON is still a string, but double-quoted
+        console.log(JSON.stringify(true));        // true
+        console.log(JSON.stringify([1, 2, 3]));   // [1,2,3]
+
+        //If object has object properties, still works
+        let meetup = {
+            title: "Conference",
+            room: {
+                number: 23,
+                participants: ["john", "ann"]
+            }
+        };
+        console.log(JSON.stringify(meetup));
+        /* The whole structure is stringified:
+        {
+          "title":"Conference",
+          "room":{"number":23,"participants":["john","ann"]},
+        }
+        */
+
+
+        //No circular reference
+        let room = {
+            number: 23
+        };
+        meetup = {
+            title: "Conference",
+            participants: ["john", "ann"]
+        };
+        meetup.place = room;            // meetup references room
+        room.occupiedBy = meetup;       // room references meetup
+        //JSON.stringify(meetup);         // Error: Converting circular structure to JSON
+
+        //Use replacer to solve above problem
+        room = {
+            number: 23
+        };
+        meetup = {
+            title: "Conference",
+            participants: [{name: "John"}, {name: "Alice"}],
+            place: room             // meetup references room
+        };
+        room.occupiedBy = meetup;   // room references meetup
+        console.log(JSON.stringify(meetup, ['title', 'participants', 'place', 'name', 'number']));
+        /*
+        {
+          "title":"Conference",
+          "participants":[{"name":"John"},{"name":"Alice"}],
+          "place":{"number":23}
+        }
+        */
+
+        //Or use callback function to solve the problem
+        console.log(JSON.stringify(meetup, function replacer(key, value) {
+            return (key === 'occupiedBy') ? undefined : value;
+        }));
+
+        //If need space.
+        user = {
+            name: "John",
+            age: 25,
+            roles: {
+                isAdmin: false,
+                isEditor: true
+            }
+        };
+        console.log(JSON.stringify(user, null, 2));
+        /*two-space indents:
+        {
+          "name": "John",
+          "age": 25,
+          "roles": {
+            "isAdmin": false,
+            "isEditor": true
+          }
+        }*/
+
+        //Customer "toJSON()"
+        room = {
+            number: 23,
+            toJSON() {                  //Will be automatically called when execute stringify()
+                return this.number;
+            }
+        };
+        meetup = {
+            title: "Conference",
+            room
+        };
+        console.log(JSON.stringify(room)); // 23
+        console.log(JSON.stringify(meetup));
+        /*
+          {
+            "title":"Conference",
+            "room": 23
+          }
+        */
+    }
+
+    /*---------------------Convert string to object-------------------*/
+    {
+        //let value = JSON.parse(str, [reviver]);
+        //str:JSON-string to parse.
+        //reviver:Optional function(key,value) that will be called for each (key, value) pair and can transform the value.
+        let numbers = "[0, 1, 2, 3]";
+        numbers = JSON.parse(numbers);
+        console.log(numbers[1]);                  // 1
+
+        let userData = '{ "name": "John", "age": 35, "isAdmin": false, "friends": [0,1,2,3] }';
+        let user = JSON.parse(userData);
+        console.log(user.friends[1]);             // 1
+        console.log(user.name);                   // John
+
+        let json = `{
+          name: "John",                     // mistake: property name without quotes
+          "surname": 'Smith',               // mistake: single quotes in value (must be double)
+          'isAdmin': false                  // mistake: single quotes in key (must be double)
+          "birthday": new Date(2000, 2, 3), // mistake: no "new" is allowed, only bare values
+          "friends": [0,1,2,3]              // here all fine
+        }`;
+
+        //Using receiver
+        let str = '{"title":"Conference","date":"2017-11-30T12:00:00.000Z"}';
+        meetup = JSON.parse(str);
+        //console.log(meetup.date.getDate());       // Error!
+
+        //Need receiver to convert
+        meetup = JSON.parse(str, function (key, value) {
+            if (key === 'date') return new Date(value);
+            return value;
+        });
+        console.log(meetup.date.getDate());       // now works!
+    }
+</script>
+</body>
+</html>

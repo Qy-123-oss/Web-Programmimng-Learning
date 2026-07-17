@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+    <span id="timer"></span>
+<script>
+    let timer = document.getElementById('timer');
+    setInterval(() => {
+        let now = new Date();
+
+        let str = now.getHours() + '-' + now.getMinutes() + '-' + now.getSeconds();
+        timer.innerHTML = str;
+    }, 1000);
+</script>
+</html>

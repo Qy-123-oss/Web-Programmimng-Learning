@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Date</title>
+</head>
+<body>
+<script>
+    /*-------------------Create date object------------------*/
+    let now = new Date();
+    console.log(now);                 // shows current date/time
+
+    // 0 means 01.01.1970 UTC+0
+    let Jan01_1970 = new Date(0);
+    console.log(Jan01_1970);
+
+    // now add 24 hours, get 02.01.1970 UTC+0
+    let Jan02_1970 = new Date(24 * 3600 * 1000);
+    console.log(Jan02_1970);
+
+    // 31 Dec 1969
+    let Dec31_1969 = new Date(-24 * 3600 * 1000);
+    console.log(Dec31_1969);
+
+    let date = new Date("2017-01-26");
+    console.log(date);
+
+    new Date(2011, 0, 1, 0, 0, 0, 0);   // 1 Jan 2011, 00:00:00
+    new Date(2011, 0, 1);               // the same, hours etc are 0 by default
+
+    date = new Date(2011, 0, 1, 2, 3, 4, 567);
+    console.log(date);                        // 1.01.2011, 02:03:04.567
+
+    /*---------------Access date components------------------*/
+    console.log(date.getFullYear());    //2011. Not getYear()!
+    console.log(date.getMonth());       //0. January
+    console.log(date.getDate());        //1
+    console.log(date.getDay());         //6. Week day, 0-sunday
+    console.log(date.getHours());       //2
+    console.log(date.getMinutes());     //3
+    console.log(date.getSeconds());     //4
+    console.log(date.getMilliseconds());//567
+    console.log(date.getTime());        //1293818584567
+
+    date.setFullYear(2022);
+    date.setMonth(1);
+    date.setDate(3);
+    date.setHours(4);
+    date.setMinutes(23);
+    date.setSeconds(22);
+    date.setMilliseconds(233);
+    console.log(date);                  //Thu Feb 03 2022 04:23:22 GMT+0800
+
+
+    /*---------------Date static methods------------------*/
+    //Date.now()
+    now = Date.now();                   //Same as: now = new Date().getTime();
+    console.log(now);
+
+    //Parse() parses a string representation of a date, and returns the number of milliseconds since January 1, 1970, 00:00:00 UTC
+    const unixTimeZero = Date.parse('01 Jan 1970 00:00:00 GMT');
+    const javaScriptRelease = Date.parse('04 Dec 1995 00:12:00 GMT');
+    console.log(unixTimeZero);                  // 0
+    console.log(javaScriptRelease);             // 818035920000
+
+    /*-----------------------Date Operations-------------------------*/
+    //Compare
+    const earlier = new Date(2022, 0, 26);
+    const later = new Date(2022, 0, 27);
+    console.log(earlier < later);            // true
+
+    //Can't use == or === to compare two dates
+    const date1 = new Date(2022, 0, 26);
+    const date2 = new Date(2022, 0, 26);
+    console.log(date1 == date2);                    // false
+    console.log(date1 === date2);                   // false
+
+    const isSameTime = (a, b) => {
+        return a.getTime() === b.getTime()
+    };
+
+    const isSameDay = (a, b) => {
+        return a.getFullYear() === b.getFullYear() &&
+            a.getMonth() === b.getMonth() &&
+            a.getDate() === b.getDate()
+    };
+
+    const isSameWeekDay = (a, b) => {
+        return a.getDay() === b.getDay()
+    };
+
+    console.log(isSameDay(date1, date2));           // true
+    console.log(isSameTime(date1, date2));          // true
+
+    //Get diff
+    console.log(new Date(Date.now() + 1000 * 3600));//Add 1 hour from now
+</script>
+</body>
+</html>

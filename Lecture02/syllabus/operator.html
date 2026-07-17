@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Operator</title>
+</head>
+<body>
+<script>
+    //Arithmetic Operators
+    /*let x = 1;
+    alert(+x); // 1
+    let y = -2;
+    alert(-y); // 2
+
+    alert(+true); // 1
+    alert(+"");   // 0
+    alert(Number(""));
+
+    let apples = "2";
+    let oranges = "3";
+    alert(apples + oranges); // "23", the binary plus concatenates strings
+*/
+
+
+    /*let apples = "2";
+    let oranges = "3";
+    // both values converted to numbers before the binary plus
+    alert(+apples + +oranges); // 5
+    // the longer variant
+    // alert( Number(apples) + Number(oranges) ); // 5*/
+
+
+    /*alert(5 % 2); // 1, a remainder of 5 divided by 2
+    alert(8 % 3); // 2, a remainder of 8 divided by 3
+
+    alert(2 ** 2); // 2² = 4
+    alert(2 ** 3); // 2³ = 8
+    alert(2 ** 4); // 2⁴ = 16
+
+    alert(4 ** (1 / 2)); // 2 (power of 1/2 is the same as a square root)
+    alert(8 ** (1 / 3)); // 2 (power of 1/3 is the same as a cubic root)
+    *//*
+        let x = 10;
+        let y = 4;
+        let z = '-5';
+        alert(3 + +z);                              // 0utputs: -2
+        alert(-+z);                                 // 0utputs: 5
+        alert(x + y);       // 0utputs: 14
+        alert(x - y);       // 0utputs: 6
+        alert(x * y);       // 0utputs: 40
+        alert(x / y);       // 0utputs: 2.5
+        alert(x % y);       // 0utputs: 2
+        alert(x ** y);      // Outputs: 10000
+    */
+
+    //Assignment Operators
+    /*
+        let x;    // Declaring Variable
+        x = 10;
+        alert(x); // Outputs: 10
+        x = 20;
+        x += 30;
+        alert(x); // Outputs: 50
+        x = 50;
+        x -= 20;
+        alert(x); // Outputs: 30
+        x = 5;
+        x *= 25;
+        alert(x); // Outputs: 125
+        x = 50;
+        x /= 10;
+        alert(x); // Outputs: 5
+        x = 100;
+        x %= 15;
+        alert(x); // Outputs: 10
+    */
+    /*
+
+        let a = 1;
+        let b = 2;
+
+        let c = 3 - (a = b + 1);
+
+        alert(a); // 3
+        alert(c); // 0
+    */
+    /*
+        let a, b, c;
+        a = b = c = 2 + 2;
+        alert(a); // 4
+        alert(b); // 4
+        alert(c); // 4
+    */
+
+    /*let num = prompt("请输入一个四位整数：");
+    if (num.length === 4) {
+        num = Number(num);
+        alert(`个位数为${num % 10}`);
+        alert(`十位数为${(num - num % 10) / 10 % 10}`);
+        alert(`百位数为${(num - num % 100) / 100 % 10}`);
+        alert(`千位数为${(num - num % 1000) / 1000 % 10}`);
+    }*/
+
+
+    //String Operators
+    /*let s = "my" + "string";
+    alert(s); // mystring*/
+
+    /*alert('1' + 2); // "12"
+    alert(2 + '1'); // "21"*/
+
+    /*alert(2 + 2 + '1'); // "41" and not "221"
+    alert('1' + 2 + 2); // "122" and not "14"*/
+
+    /*alert(6 - '2'); // 4, converts '2' to a number
+    alert('6' / '2'); // 3, converts both operands to numbers*/
+
+    //Incrementing and Decrementing Operators
+    /*let counter = 2;
+    counter++;        // works the same as counter = counter + 1, but is shorter
+    alert(counter); // 3*/
+
+    /*let counter = 2;
+    counter--;              // works the same as counter = counter - 1, but is shorter
+    alert(counter);         // 1*/
+
+    /*let counter = 1;
+    let a = ++counter;
+    alert(a);               // 2*/
+
+    /*let counter = 1;
+    let a = counter++;      // Changed ++counter to counter++
+    alert(a);               // 1*/
+
+    /*let counter = 0;
+    counter++;
+    ++counter;
+    alert(counter);         // 2, the lines above did the same
+    */
+    //TODO:
+    /*let x; // Declaring Variable
+
+    x = 10;
+    alert(++x);
+    alert(x);
+
+    x = 10;
+    alert(x++);
+    alert(x);
+
+    x = 10;
+    alert(--x);
+    alert(x);
+
+    x = 10;
+    alert(x--);
+    alert(x); */
+
+    //Comparisons Operators
+    /*
+    alert(2 > 1);               // true (correct)
+    alert(2 == 1);              // false (wrong)
+    alert(2 != 1);              // true (correct)*/
+
+    /*let result = 5 > 4;         // assign the result of the comparison
+    alert(result);              // true*/
+
+    /*alert('Z' > 'A');           // true
+    alert('Glow' > 'Glee');     // true
+    alert('Bee' > 'Be');        // true*/
+
+    /*alert('2' > 1);             // true, string '2' becomes a number 2
+    alert('01' == 1);           // true, string '01' becomes a number 1*/
+
+    /*alert(true == 1);           // true
+    alert(false == 0);          // true*/
+
+    /*let a = 0;
+    alert(Boolean(a));          // false
+    let b = "0";
+    alert(Boolean(b));          // true
+    alert(a == b);              // true!*/
+
+    /* alert(0 == false);        // true
+     alert('' == false);       // true*/
+
+    /*alert(0 === false);       // false, because the types are different
+    alert(null === undefined); // false
+    alert(null == undefined); // true*/
+
+    /*
+    alert(null > 0);    // (1) false
+    alert(null == 0);   // (2) false
+    alert(null >= 0);   // (3) true*/
+
+    /*alert(undefined > 0); // false (1)
+    alert(undefined < 0); // false (2)
+    alert(undefined == 0); // false (3)
+    */
+
+    //TODO:
+    /*let x = 25;
+    let y = 35;
+    let z = "25";
+
+    alert(x == z);
+    alert(x === z);
+    alert(x != y);
+    alert(x !== z);
+    alert(x < y);
+    alert(x > y);
+    alert(x <= y);
+    alert(x >= y); */
+
+    //Logical operators
+    //||: or
+    /*
+    alert(true || true);   // true
+    alert(false || true);  // true
+    alert(true || false);  // true
+    alert(false || false); // false*/
+
+    /*if (1 || 0) { // works just like if( true || false )
+        alert('truthy!');
+    }*/
+
+    /*let hour = 9;
+    if (hour < 10 || hour > 18) {
+        alert('The office is closed.');
+    }*/
+
+    /*let hour = 12;
+    let isWeekend = true;
+
+    if (hour < 10 || hour > 18 || isWeekend) {
+        alert('The office is closed.'); // it is the weekend
+    }*/
+
+    /*
+    alert(true || 0); // true (true is truthy)
+    alert(1 || 0);     // 1 (1 is truthy)
+    alert(null || 1);   // 1 (1 is the first truthy value)
+    alert(null || 0 || 1); // 1 (the first truthy value)
+    alert(undefined || null || 0); // 0 (all falsy, returns the last value)
+    */
+
+    let firstName = "";
+    let lastName = "";
+    let nickName = "SuperCoder";
+    alert(firstName || lastName || nickName || "Anonymous"); // SuperCoder
+
+    /*true || alert("not printed");
+    false || alert("printed");*/
+
+    /*let a;
+    if (a === undefined){
+        alert("a is undefined");
+    }
+    a || alert("a is undefined");*/
+
+    //&&: and
+    /*alert(true && true);   // true
+    alert(false && true);  // false
+    alert(true && false);  // false
+    alert(false && false); // false*/
+
+    /*let hour = 12;
+    let minute = 30;
+    if (hour == 12 && minute == 30) {
+        alert('The time is 12:30');
+    }*/
+
+    /*if (1 && 0) { // evaluated as true && false
+        alert("won't work, because the result is falsy");
+    }*/
+
+    /*// if the first operand is truthy,
+    // AND returns the second operand:
+    alert(1 && 0); // 0
+    alert(1 && 5); // 5
+
+    // if the first operand is falsy,
+    // AND returns it. The second operand is ignored
+    alert(null && 5); // null
+    alert(0 && "no matter what"); // 0
+
+    alert(1 && 2 && null && 3); // null
+    alert(1 && 2 && 3); // 3, the last one*/
+
+    /*let x = 1;
+    (x > 0) && alert('Greater than zero!');
+
+    let x = 1;
+    if (x > 0) alert('Greater than zero!');*/
+
+    //!: not
+    /*alert( !true ); // false
+    alert( !0 ); // true*/
+
+    /*alert(!!"non-empty string"); // true
+    alert(!!null); // false*/
+
+    /*alert(Boolean("non-empty string")); // true
+    alert(Boolean(null)); // false*/
+
+
+    //TODO:
+    /*alert(!!(5 > 3 || '0'));
+    alert(0 && 5);
+    alert(1 && 2 && (5 > 3) && 0);*/
+
+    //Bitwise operators
+    /*
+    alert(3 & 4);
+    alert(3 | 4);
+    alert(3 ^ 4);
+    alert(~4);
+    alert(4<<2);
+    alert(4>>2);
+    alert(4>>>2);*/
+
+    /*------------------------Special Operators-------*/
+    //Comma operator
+    /*
+    let a = (1 + 2, 3 + 4);
+    alert(a); // 7 (the result of 3 + 4)
+    */
+
+    /*
+    // three operations in one line
+    for (a = 1, b = 3, c = a * b; a < 10; a++) {
+        //...
+    }
+    */
+
+    //Conditional operator
+    /*let result = condition ? value1 : value2;*/
+
+    /*
+    let age = 23;
+    let accessAllowed = (age > 18) ? true : false;
+    let accessAllowed = age > 18 ? true : false;
+    let accessAllowed = age > 18;
+    */
+
+    //Nullish coalescing operator
+    /*result = (a !== null && a !== undefined) ? a : b;
+    result = a ?? b;*/
+
+    /*let user;
+    alert(user ?? "Anonymous"); // Anonymous (user not defined)
+    let user = "John";
+    alert(user ?? "Anonymous"); // John (user defined)*/
+
+    /*let firstName = null;
+    let lastName = null;
+    let nickName = "Supercoder";
+    alert(firstName ?? lastName ?? nickName ?? "Anonymous"); // Supercoder*/
+
+    /*let firstName = null;
+    let lastName = null;
+    let nickName = "Supercoder";
+    // shows the first truthy value:
+    alert(firstName || lastName || nickName || "Anonymous"); // Supercoder*/
+
+    /*let height = 0;
+    alert(height || 100); // 100
+    alert(height ?? 100); // 0*/
+
+    /*
+    let height = null;
+    let width = null;
+    // important: use parentheses
+    let area = (height ?? 100) * (width ?? 50);
+    alert(area);
+    */
+
+    /*let x = 1 && 2 ?? 3; // Syntax error
+    let x = (1 && 2) ?? 3; // Works
+    alert(x); // 2*/
+
+    //Delete operator
+    /*
+    let obj = {a: 1};
+    alert(obj.a);           //1
+    delete obj.a;
+    alert(obj.a);           //undefined
+    */
+</script>
+</body>
+</html>

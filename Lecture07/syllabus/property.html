@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Property</title>
+</head>
+<body id="main" something="non-standard" data-about="Elephants"><!-- comment -->
+<div id="greeting">Hello <b>World</b></div>
+<form action="">
+    <label>input:
+        <input id="test" type="text" value="hi">
+    </label>
+</form>
+<script>
+    /*----------------Node Properties------------------*/
+    {
+        /*Node class*/
+        console.log(document.body.constructor.name);              // HTMLBodyElement
+        console.log(document.body);                               // [object HTMLBodyElement]
+        console.log(document.body instanceof HTMLBodyElement);    // true
+        console.log(document.body instanceof HTMLElement);        // true
+        console.log(document.body instanceof Element);            // true
+        console.log(document.body instanceof Node);               // true
+        console.log(document.body instanceof EventTarget);        // true
+
+        /*Node type*/
+        let elem = document.body;
+        console.log(elem.nodeType);                   // 1 => element
+        console.log(elem.firstElementChild.nodeType); // 3 => text
+        console.log(document.nodeType);               // 9 => document object
+
+        /*nodeName and tagName*/
+        console.log(document.body.nodeName);              // BODY
+        console.log(document.body.tagName);               // BODY
+        console.log(document.body.firstChild.tagName);    // undefined (not an element)
+        console.log(document.body.firstChild.nodeName);   // #comment
+        console.log(document.tagName);                    // undefined (not an element)
+        console.log(document.nodeName);                   // #document
+
+        /*innerHTML: the contents*/
+        console.log(document.body.innerHTML);               // read the current contents
+        console.log(greeting.innerHTML);                    // Hello <b>World</b>
+        /*
+        document.body.innerHTML = 'The new BODY!';          // replace it
+        document.body.innerHTML += 'The new BODY!';         // append it
+        console.log(greeting.innerHTML);                    // error! greeting is not defined
+        */
+
+        /*outerHTML: full HTML of the element*/
+        elem = greeting;
+        console.log(elem.outerHTML);                    //<div id="greeting">Hello <b>World</b></div>
+        //outerHTML still same after your change it
+        /*elem.outerHTML = "<p>change</p>";
+        console.log(elem.outerHTML);                    //<div id="greeting">Hello <b>World</b></div>
+        */
+
+        /*nodeValue/data: text node content*/
+        let comment = document.body.firstChild;
+        console.log(comment.data);                  // comment
+        let text = test.previousSibling.data;
+        console.log(text.data);                     // input:\n
+
+        /*textContent: pure text*/
+        console.log(greeting.textContent);          // Hello world
+
+        /*hidden*/
+        console.log(greeting.hidden);               // false
+        greeting.hidden = true;                     // it's gone
+
+        /*login properties*/
+        console.log(test.type);                     // text
+        console.log(test.id);                       // test
+        console.log(test.value);                    // hi
+        test.value = 'changed';                     // change it's value
+
+    }
+
+    /*---------------DOM Properties-------------------*/
+    {
+        /*Dynamically assign attributes*/
+        document.body.myAttribute = 1;
+        console.log(document.body.myAttribute);                         //1
+
+        /*Add custom attribute*/
+        console.log(document.body.id);                                  //main
+        console.log(document.body.something);                           //undefined
+
+        console.log(document.body.getAttribute('something'));           // non-standard
+        document.body.setAttribute('something', 'new');                 // change it
+        console.log(document.body.getAttribute('something'));           // new
+        document.body.removeAttribute('something');                     // remove it
+        console.log(document.body.getAttribute('something'));           // null
+
+        /*Non-standard attributes, dataset*/
+        console.log(document.body.dataset.about);                       //Elephants
+    }
+</script>
+</body>
+</html>

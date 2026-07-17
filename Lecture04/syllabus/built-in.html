@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Built-in functions</title>
+</head>
+<body>
+<script>
+    /*-----------------Eval()--------------------*/
+    {
+        //Execute an expression string
+        console.log(eval('2 + 2'));    //  4
+        console.log(eval(new String('2 + 2')));    //  2 + 2
+        console.log(eval('2 + 2') === eval('4'));    // true
+        console.log(eval('2 + 2') === eval(new String('2 + 2')));    //  false
+
+        //Execute a statement string
+        const str = 'if (a) { 1 + 1 } else { 1 + 2 }';
+        let a = true;
+        let b = eval(str);              // returns 2
+        console.log(`b is: ${b}`);
+        a = false;
+        b = eval(str);  // returns 3
+        console.log(`b is: ${b}`);
+
+        // Execute a function string
+        const fctStr1 = 'function a() {}';
+        const fctStr2 = '(function b() {})';
+        const fct1 = eval(fctStr1);             // return undefined, but `a` is available as a global function now
+        const fct2 = eval(fctStr2);             // return the function `b`
+    }
+
+    /*-----------------URI related functions--------------------*/
+    {
+        //EncodeURI()
+        const uri = 'https://mozilla.org/?x=шеллы';
+        const encoded = encodeURI(uri);
+        console.log(encoded);   // "https://mozilla.org/?x=%D1%88%D0%B5%D0%BB%D0%BB%D1%8B"
+
+        //DecodeURI()
+        console.log(decodeURI(encoded));
+
+        //encodeURIComponent()
+        // encodes characters such as ?,=,/,&,:
+        console.log(`?x=${encodeURIComponent('test?')}`);//"?x=test%3F"
+        console.log(`?x=${encodeURIComponent('шеллы')}`);//"?x=%D1%88%D0%B5%D0%BB%D0%BB%D1%8B"
+
+        console.log(('JavaScript_%D1%88%D0%B5%D0%BB%D0%BB%D1%8B'));// "JavaScript_шеллы"
+
+        const set1 = ";,/?:@&=+$"; // Reserved Characters
+        const set2 = "-_.!~*'()"; // Unescaped Characters
+        const set3 = "#"; // Number Sign
+        const set4 = "ABC abc 123"; // Alphanumeric Characters + Space
+
+        console.log(encodeURI(set1)); // ;,/?:@&=+$
+        console.log(encodeURI(set2)); // -_.!~*'()
+        console.log(encodeURI(set3)); // #
+        console.log(encodeURI(set4)); // ABC%20abc%20123 (the space gets encoded as %20)
+
+        console.log(encodeURIComponent(set1)); // %3B%2C%2F%3F%3A%40%26%3D%2B%24
+        console.log(encodeURIComponent(set2)); // -_.!~*'()
+        console.log(encodeURIComponent(set3)); // %23
+        console.log(encodeURIComponent(set4)); // ABC%20abc%20123 (the space gets encoded as %20)
+    }
+
+    /*---------------------Timer functions---------------*/
+    {
+        //Use string, not good through
+        setTimeout("console.log('Hello World!');", 500);
+
+        /*setTimeout()*/
+        function fun() {
+            console.log("Delayed for 1 second.");
+        }
+
+        setTimeout(fun, 1000);
+
+        //Use arrow function
+        setTimeout(() => {
+            console.log("Delayed for 1 second.");
+        }, "1000");
+
+        //Display by the time
+        setTimeout(() => {
+            console.log("this is the first message")
+        }, 5000);
+        setTimeout(() => {
+            console.log("this is the second message")
+        }, 3000);
+        setTimeout(() => {
+            console.log("this is the third message")
+        }, 1000);
+
+        /*clearTimeout*/
+        let timer = setTimeout(() => {
+            console.log("Delayed for 10 second.");
+        }, 10000);
+        clearTimeout(timer);    //Timer is cancelled
+
+        /*setInterval()*/
+        timer = setInterval(() => {
+            console.log("Delayed for every second.");
+        }, 1000);
+
+        /*clearInterval()*/
+        setTimeout(() => {
+            clearInterval(timer);   //Cancel the timer
+        }, 10000);
+    }
+</script>
+</body>
+</html>

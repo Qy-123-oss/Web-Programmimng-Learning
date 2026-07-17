@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Modify element</title>
+    <style>
+        .page {
+            background-color: #77ff7a;
+        }
+
+        .red {
+            background-color: red;
+        }
+
+        .main {
+            padding: 80px;
+        }
+
+        #ol{
+            color: red;
+        }
+    </style>
+</head>
+<body class="main">
+<ol id="ol">
+    <li>0</li>
+    <li>1</li>
+    <li>2</li>
+</ol>
+<script>
+    /*---------------Modify Elements--------------*/
+    {
+        /*Create new node*/
+        let ele = document.createElement('div');
+        ele.id = 'innerDiv';
+        ele.class = "div";
+        document.body.append(ele);
+        let node = document.createTextNode('content');
+        ele.append(node);
+
+        /*Insertion methods*/
+        ol.before('before');                    // insert string "before" before <ol>
+        ol.after('after');                      // insert string "after" after <ol>
+        let liFirst = document.createElement('li');
+        liFirst.innerHTML = 'prepend';
+        ol.prepend(liFirst);                    // insert liFirst at the beginning of <ol>
+        let liLast = document.createElement('li');
+        liLast.innerHTML = 'append';
+        ol.append(liLast);                      // insert liLast at the end of <ol>
+        //ol.replaceWith(ele);                  // replace this ol
+
+        /*Node operations*/
+        ele.remove();
+        let ele2 = ele.cloneNode(true);         // clone the div
+        document.body.append(ele2);
+
+        /*Write document*/
+        document.write('<b>Hello from JS</b>');
+    }
+
+    /*----------------Modify CSS------------------*/
+    /*{
+        /!*Css class*!/
+        let list = document.body.classList;
+        console.log(document.body.className);               // main
+        list.add('page');
+        console.log(document.body.className);               // main page
+        list.toggle('red');
+        console.log(document.body.className);               // main page red
+        list.toggle('red');
+        console.log(document.body.className);               // main page
+        if (list.contains('main')) {
+            list.remove('main');
+        }
+        console.log(document.body.className);               // page
+
+        /!*Style*!/
+        document.body.style.cssText = 'position:fixed; color: red';
+        document.body.style.backgroundColor = 'green';
+        document.body.style.border = '3px solid #223322';
+        document.body.style.width = '300px';                //300,'300' are not work
+        document.body.style.height = '400px';
+        //document.body.style.display = "none";             // hide
+
+        /!*Computed style*!/
+        console.log(ol.style.color);                        //empty string
+        console.log(getComputedStyle(ol).color);            //rgb(255, 0, 0)
+    }*/
+</script>
+</body>
+</html>

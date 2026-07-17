@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Method</title>
+</head>
+<body>
+<script>
+    /*-------------This-------------------------*/
+    //Static way
+    let user = {
+        name: "John",
+        age: 30,
+        sayHi: function(){               //We can add methods in this object to represent it's behavior.
+            alert("Hello!");
+        }
+    };
+    user.sayHi();                       //Hello!
+    user['sayHi']();                    //Hello*/
+
+    //Dynamic way
+    /*let user = {
+        name: "John",
+        age: 30
+    };
+    user.sayHi = function () {          //Method can be dynamically added into an object too!
+        alert("Hello!");
+    };
+    user.sayHi();                       // Hello!
+    */
+    //Or use this way.
+    /*function sayHi(){
+        alert("Hello!");
+    }
+    user.sayHi = sayHi;
+    user.sayHi();                       // Hello!
+    */
+
+    //Shorthand way
+    /*
+    let user = {
+        name: "John",
+        age: 30,
+        sayHi(){
+            alert("Hello!");
+        }
+    };
+    user.sayHi();                       // Hello!
+    */
+
+    /*--------------This----------------------*/
+    //How to access property value of object in own method?
+    /*
+    let user = {
+        name: "John",
+        age: 30,
+        sayHi() {
+            alert(name);                  //Empty string
+        }
+    };
+    user.sayHi();*/
+
+
+    //Use user
+    /*let user = {
+        name: "John",
+        age: 30,
+        sayHi() {
+            alert(user.name);            //John, not good though.
+        }
+    };
+    user.sayHi();
+    */
+
+    //Use this
+    /*
+    let user = {
+        name: "John",
+        age: 30,
+        sayHi() {
+            alert(this);                //This is the user
+            alert(this.name);           //Access user.name
+        }
+    };
+    user.sayHi();                       // John
+    */
+
+    //Chaining call
+    /*
+    user = {
+        name: "John",
+        age: 30,
+        say() {
+            alert(`I am ${this.age}`);
+        },
+        grow(){
+            this.age++;
+            return this;
+        }
+    };
+    user.grow().grow().grow().say();         //Chaining call.
+    */
+
+
+    //This is not bound
+
+    /*let user = {name: "John"};
+    let admin = {name: "Admin"};
+    function sayHi() {
+        alert(this.name);
+    }
+    user.f = sayHi;
+    admin.f = sayHi;
+    user.f();                           // John  (this == user)
+    admin.f(); */                         // Admin  (this == admin)
+
+
+    //Use this in global area.
+
+    /*alert(this);                        //Window object
+    alert(this === window);  */           //true
+
+
+    //Use this in a normal function
+    /*
+    function fun(){
+        alert(this);                    //Window object
+    }
+    */
+
+    /*
+    'use strict';
+    function fun(){
+        alert(this);                    //Undefined
+    }
+    */
+
+    //Arrow function has no "this"
+    /*
+    let user = {
+        name: "John",
+        sayHi() {
+            let arrow = () => alert(this.name);    //This 'this' is still user.
+            arrow();
+        }
+    };
+
+    user.sayHi();                         // John
+    */
+
+
+    /*----------------Constructor------------*/
+
+    /*function User(name) {           // Constructor
+        // this = {};  (implicitly)
+        this.name = name;
+        this.isAdmin = false;
+        // return this;  (implicitly)
+    }
+    let user = new User("Jack");    //Use new to create an object
+    alert(user.name);               // Jack
+    alert(user.isAdmin); */           // false
+
+
+    //Constructor can return new object.
+    /*
+    function BigUser() {
+        this.name = "John";
+        //return;                     //Same as return this
+        //return {name: "Godzilla"};  // returns this object
+    }
+    alert(new BigUser().name);      // Godzilla, got that object
+    */
+
+    //Constructor has methods too.
+    /*
+    function User(name) {
+        this.name = name;
+        this.sayHi = function () {
+            alert("My name is: " + this.name);
+        };
+    }
+    let john = new User("John");
+    john.sayHi(); */                  // My name is: John
+
+
+    //Effect is same as this way.
+    /*
+    let john = {
+        name: "John",
+        sayHi: function () {
+            alert("My name is: " + this.name);
+        }
+    }*/
+
+    /*---------------------Optional chaining '?.'--------*/
+    /*
+    function getStreet(user) {
+        return user.address.street;
+    }
+
+    let user = {
+        address: {
+            street: "South Street"
+        }
+    };
+    alert(getStreet(user));   */                        //South Street
+
+
+    //How about an empty user?
+    /*
+    function getStreet(user) {
+        return user.address.street;
+    }
+
+    let user2 = {};
+    alert(getStreet(user2));*/                //Error
+
+
+    //Basic way
+    /*
+    function getStreet(user) {
+        if (user) {
+            if (user.address) {
+                return user.address.street;
+            }
+        }
+        return null;
+    }
+    alert(getStreet({}));    */               //null
+
+
+
+    //Use && operator
+    /*function getStreet(user) {
+       return user && user.address && user.address.street;
+    }
+    alert(getStreet({})); */                  //undefined
+
+
+    //Use ? operator
+    /*
+    function getStreet(user) {
+        return user?user.address?user.address.street:null:null;
+    }
+    alert(getStreet({})); */                  //null
+
+
+    //Use optional chaining '?.'
+
+    function getStreet(user) {
+        return user?.address?.street;
+    }
+    alert(getStreet({}));                  //undefined
+
+
+    //Other variants: ?.(), ?.[]
+    /*
+    let john = {
+        name: "John",
+        sayHi: function () {
+            return this.name;
+        }
+    };
+    alert(john.sayHi?.());
+    alert(john?.['name']);*/
+
+
+
+
+
+</script>
+</body>
+</html>

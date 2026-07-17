@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>List</title>
+    <style>
+        body {
+            background-color: #c5ffa3;
+        }
+
+        span, dt {
+            width: 100px;
+            display: inline-block;
+            color: blue;
+            font-family: KaiTi, serif;
+            font-weight: bold;
+        }
+
+        div {
+            margin-top: 20px;
+        }
+
+        input[type='button'] {
+            margin-left: 40px;
+            color: blue;
+            width: 120px;
+            background-color: #c0d5eb;
+            font-family: KaiTi, serif;
+            font-size: 20px;
+        }
+
+        input[type='text'] {
+            color: blue;
+            width: 300px;
+            background-color: #daebdd;
+            font-family: KaiTi, serif;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+<h4>Contact List:</h4>
+<ol id="persons">
+    <li id="firstPerson">
+        <dl>
+            <dt>Name:</dt>
+            <dd>Jan</dd>
+            <dt>Contact Address:</dt>
+            <dd>ShangHai FuDan University</dd>
+            <dt>Mail Address:</dt>
+            <dd>200433</dd>
+        </dl>
+    </li>
+</ol>
+<hr color="blue">
+<h4>Input Contact Information:</h4>
+<div>
+    <div>
+        <span>Name：</span><input id="name" type="text">
+    </div>
+    <div>
+        <span>Contact Address：</span><input id="address" type="text">
+    </div>
+    <div>
+        <span>Mail Address：</span><input id="code" type="text">
+    </div>
+    <div>
+        <input type="button" onclick="add()" value="Add Contact Person">
+        <input type="button" onclick="reset()" value="Reset">
+    </div>
+</div>
+<script>
+    function add() {
+        var name = document.getElementById('name').value;
+        if (name === "") {
+            alert("Name cannot be empty");
+            document.getElementById('name').focus();
+        }
+        var address = document.getElementById('address').value;
+        var code = document.getElementById('code').value;
+        var persons = document.getElementById('persons');
+        var listNode = document.createElement('li');
+        var defineListNode = document.createElement('dl');
+        var nameNode = document.createElement('dt');
+        nameNode.innerText = 'Name:';
+        defineListNode.appendChild(nameNode);
+        var nameContentNode = document.createElement('dd');
+        nameContentNode.innerText = name;
+        defineListNode.appendChild(nameContentNode);
+        var addressNode = document.createElement('dt');
+        addressNode.innerText = 'Contact Address:';
+        defineListNode.appendChild(addressNode);
+        var addressContentNode = document.createElement('dd');
+        addressContentNode.innerText = address;
+        defineListNode.appendChild(addressContentNode);
+        var codeNode = document.createElement('dt');
+        codeNode.innerText = 'Mail Address:';
+        defineListNode.appendChild(codeNode);
+        var codeContentNode = document.createElement('dd');
+        codeContentNode.innerText = code;
+        defineListNode.appendChild(codeContentNode);
+        listNode.appendChild(defineListNode);
+        persons.appendChild(listNode);
+    }
+
+    function reset() {
+        document.getElementById('name').value = "";
+        document.getElementById('address').value = "";
+        document.getElementById('code').value = "";
+    }
+</script>
+</body>
+</html>

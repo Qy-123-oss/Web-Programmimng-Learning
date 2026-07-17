@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="../../css/exam.css">
+</head>
+<body>
+<section>
+    <header>
+        <h3>Single Choice Question</h3>
+    </header>
+    <ol>
+        <li>
+            If we need to convert a variable call str which value is "12" to number 12, which way cannot do this job?
+            <ol>
+                <li>parseInt(str)</li>
+                <li>Number(str)</li>
+                <li>+str</li>
+                <li>!!str</li>
+            </ol>
+        </li>
+        <li>
+            What is the result of the code:
+            <pre>
+                <code>
+                    let num = 255;
+                    alert(num.toString(16));
+                </code>
+            </pre>
+            <ol>
+                <li>255</li>
+                <li>'ff'</li>
+                <li>NaN</li>
+                <li>'255'</li>
+            </ol>
+        </li>
+        <li>
+            Which following expression is true?
+            <ol>
+                <li>0.1 + 0.2 === 0.3</li>
+                <li>!!4</li>
+                <li>true + 1 > 2</li>
+                <li>'120' > '13'</li>
+            </ol>
+        </li>
+        <li>
+            What is the result of the code:
+            <pre>
+                <code>
+                    let num = 0.125 + 0.124;
+                    alert(+num.toFixed(2));
+                </code>
+            </pre>
+            <ol>
+                <li>0.25</li>
+                <li>'0.249'</li>
+                <li>'0.25'</li>
+                <li>0.249</li>
+            </ol>
+        </li>
+        <li>
+            What is the result of the code: parseInt('1.8em') ?
+            <ol>
+                <li>NaN</li>
+                <li>1.8</li>
+                <li>1</li>
+                <li>2</li>
+            </ol>
+        </li>
+        <li>
+            To get the integer part of a float number: num (For example: get 12 from 12.8), which method can be used?
+            <ol>
+                <li>Math.round(num)</li>
+                <li>Math.abs(num)</li>
+                <li>Math.floor(num)</li>
+                <li>Math.ceil(num)</li>
+            </ol>
+        </li>
+        <li>
+            To get the random integer between 20 and 30, which method can be used?
+            <ol>
+                <li>Math.round(Math.random() * 10) + 20</li>
+                <li>Math.round(Math.random() * 30)</li>
+                <li>Math.round(Math.random() * 20 + 30)</li>
+                <li>Math.random() * 30</li>
+            </ol>
+        </li>
+        <li>
+            What is the result of the code:
+            <pre>
+                <code>
+                    let fruits = ["Apple", "Orange", "Plum"];
+                    alert(fruits[3]);
+                </code>
+            </pre>
+            <ol>
+                <li>"Plum"</li>
+                <li>"Orange"</li>
+                <li>undefined</li>
+                <li>throw an error</li>
+            </ol>
+        </li>
+        <li>
+            To get the last element of array, which method can be used?
+            <ol>
+                <li>array[array.length - 1]</li>
+                <li>array[array.length]</li>
+                <li>array[-1]</li>
+                <li>array[array.len() - 1]</li>
+            </ol>
+        </li>
+        <li>
+            Which item is correct result of the following code?
+            <pre>
+                <code>
+                    let arr = [1,3,3,2,1,1,5];
+                    console.log(Array.from(new Set(arr)));
+                </code>
+            </pre>
+            <ol>
+                <li>[1,3,2,5]</li>
+                <li>[1,3,3,2,1,1,5]</li>
+                <li>[1,5]</li>
+                <li>[1,3,3,2]</li>
+            </ol>
+        </li>
+        <li>
+            Which way is not the correct way to express a string?
+            <ol>
+                <li>'hello'</li>
+                <li>"hello"</li>
+                <li>`hello`</li>
+                <li>/hello/</li>
+            </ol>
+        </li>
+        <li>
+            Which item is correct result of the following code?
+            <pre>
+                <code>
+                    str = `Hello`;
+                    alert(1 + str.length + str[0]);
+                </code>
+            </pre>
+            <ol>
+                <li>'5H'</li>
+                <li>'6H'</li>
+                <li>'15H'</li>
+                <li>'150'</li>
+            </ol>
+        </li>
+        <li>
+            Which following option is belong to the primitive types?
+            <ol>
+                <li>Number</li>
+                <li>Array</li>
+                <li>Object</li>
+                <li>Function</li>
+            </ol>
+        </li>
+        <li>
+            Which following option is belong to the composite types?
+            <ol>
+                <li>Number</li>
+                <li>String</li>
+                <li>Boolean</li>
+                <li>Function</li>
+            </ol>
+        </li>
+        <li>
+            Which result of the following code is correct?
+            <pre>
+                <code>
+                    function sum(a, b) {
+                      return a + b;
+                    }
+
+                    alert(`1 + 2 = ${sum(1, 2)}.`);
+                </code>
+            </pre>
+            <ol>
+                <li>'1 + 2 = 3.'</li>
+                <li>'1 + 2 = ${sum(1, 2)}.'</li>
+                <li>'1 + 2 = (1, 2)).'</li>
+                <li>'1 + 2 = function.'</li>
+            </ol>
+        </li>
+        <li>
+            Which is correct result of the code:  'Interface'.toUpperCase()?
+            <ol>
+                <li>'Interface'</li>
+                <li>'iNTERFACE'</li>
+                <li>'interface'</li>
+                <li>'INTERFACE'</li>
+            </ol>
+        </li>
+        <li>
+            To justify whether the string 'Hello' contains 'e', which method can be used?
+            <ol>
+                <li>'Hello'.indexOf('e') >= 0</li>
+                <li>'Hello'.contains('e')</li>
+                <li>'Hello'.has('e')</li>
+                <li>'Hello'.substring(1,2) === 'e'</li>
+            </ol>
+        </li>
+        <li>
+            To get the part of a string "stringify", which result is not "ring" ?
+            <ol>
+                <li>str.substring(2, 6)</li>
+                <li>str.substring(6, 2)</li>
+                <li>str.slice(2, 6)</li>
+                <li>str.slice(6, 2)</li>
+            </ol>
+        </li>
+        <li>
+            Which result of the following code is correct?
+            <pre>
+                <code>
+                    let fruits = ["Apple", "Orange", "Pear"];
+                    fruits.pop();
+                    alert(fruits);
+                </code>
+            </pre>
+            <ol>
+                <li>["Apple", "Orange", "Pear"]</li>
+                <li>["Apple", "Orange"]</li>
+                <li>["Orange", "Pear"]</li>
+                <li>[]</li>
+            </ol>
+        </li>
+        <li>
+            Which result of the following code is correct?
+            <pre>
+                <code>
+                    let arr = [1, 2, 3, 4, 5];
+                    let result = arr.reduce((sum, current) => sum + current, 0);
+                    alert(result);
+                </code>
+            </pre>
+            <ol>
+                <li>15</li>
+                <li>5</li>
+                <li>1</li>
+                <li>120</li>
+            </ol>
+        </li>
+        <li>
+            Which result of the following code is correct?
+            <pre>
+                <code>
+                    let user = {
+                      name: "John",
+                      age: 30
+                    };
+                    alert(Object.keys(user));
+                </code>
+            </pre>
+            <ol>
+                <li>[["name", "John"], ["age", 30]]</li>
+                <li>["name", "John", "age", 30]</li>
+                <li>["John", 30]</li>
+                <li>["name", "age"]</li>
+            </ol>
+        </li>
+        <li>
+            To get the day of the month, we may use which method?
+            <ol>
+                <li>getDate()</li>
+                <li>getDay()</li>
+                <li>getDayOfMonth()</li>
+                <li>getDateOfMonth()</li>
+            </ol>
+        </li>
+        <li>
+            To convert an object to JSON string, we may use which method?
+            <ol>
+                <li>JSON.stringify(obj)</li>
+                <li>JSON.toString(obj)</li>
+                <li>JSON.parse(obj)</li>
+                <li>JSON.toJSONString(obj)</li>
+            </ol>
+        </li>
+    </ol>
+</section>
+<section>
+    <header>
+        <h3>True or False Question</h3>
+    </header>
+    <ol>
+        <li>String is immutable, which means it cannot be changed after it is created.</li>
+        <li>Array is one kind of special object in JavaScript.</li>
+        <li>The index of array, which has n elements starts from 0, ends with n - 1.</li>
+        <li>In JavaScript, an array is static, which means it cannot add or remove a new element anytime.</li>
+        <li>For...of loop can be used to iterate over array.</li>
+        <li>We can use the same way to access one character of a string with the array.</li>
+        <li>In JavaScript, the escape characters are used to represent special characters which cannot be directly used in the string.</li>
+        <li>Map, Set, and Array are all the objects in JavaScript.</li>
+    </ol>
+</section>
+<section>
+    <header>
+        <h3>Definition of Term</h3>
+    </header>
+    <ol>
+        <li>Array</li>
+        <li>JSON</li>
+        <li>Regular Expression</li>
+        <li>Escape Characters</li>
+    </ol>
+</section>
+<section>
+    <header>
+        <h3>Short Answer</h3>
+    </header>
+    <ol>
+        <li>Try to explain ways to express a string.</li>
+    </ol>
+</section>
+</body>
+</html>

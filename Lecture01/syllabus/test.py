@@ -1,0 +1,1 @@
+print(False or 1 or 0 or '')
